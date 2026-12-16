@@ -1,404 +1,385 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Random Number Generator</title>
-
+<meta name="theme-color" content="#090d1a">
+<title>Numera — Smart Random Number Generator</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-    font-family: Arial, sans-serif;
-    background: #080b14;
-    color: white;
-    min-height: 100vh;
-    padding: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: .3s;
+:root{
+  --bg:#080c18;--surface:#10182b;--surface2:#151f36;--line:#263451;
+  --text:#f4f6ff;--muted:#9ba8c2;--purple:#8b5cf6;--blue:#4f7cff;
+  --cyan:#39c6e8;--green:#39d9a5;--danger:#ff7c91;
+  --shadow:0 24px 70px rgba(0,0,0,.38);
 }
-
-.container {
-    width: 100%;
-    max-width: 650px;
-    background: #111827;
-    border: 1px solid #263247;
-    border-radius: 22px;
-    padding: 40px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;padding:28px 18px 50px;
+  color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 5%,rgba(93,67,194,.23),transparent 36%),
+    radial-gradient(ellipse at 88% 18%,rgba(37,115,208,.16),transparent 34%),var(--bg);
+  transition:background .3s,color .3s;
 }
-
-.tag {
-    display: inline-block;
-    background: #29204f;
-    color: #b9a5ff;
-    padding: 9px 16px;
-    border-radius: 20px;
-    margin-bottom: 22px;
-    font-size: 13px;
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app{width:min(1120px,100%);margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 34px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  font-size:22px;font-weight:900;background:linear-gradient(135deg,var(--purple),var(--blue));
+  box-shadow:0 8px 25px rgba(111,83,239,.35)
 }
-
-h1 { font-size: 32px; margin-bottom: 12px; }
-.description { color: #9ca3af; line-height: 1.7; margin-bottom: 30px; }
-.field { margin-bottom: 22px; }
-
-label {
-    display: block;
-    margin-bottom: 10px;
-    color: #d1d5db;
-    font-size: 14px;
+.brand-name{font-size:20px;font-weight:850;letter-spacing:-.7px}
+.brand-sub{display:block;color:var(--muted);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}
+.top-actions{display:flex;gap:9px;align-items:center}
+.icon-btn,.small-btn{
+  border:1px solid var(--line);background:rgba(17,26,46,.78);color:var(--text);
+  border-radius:12px;padding:10px 13px;transition:.2s
 }
-
-input[type="number"] {
-    width: 100%;
-    padding: 15px;
-    background: #080d18;
-    border: 1px solid #374151;
-    border-radius: 10px;
-    color: white;
-    font-size: 16px;
+.icon-btn:hover,.small-btn:hover{border-color:var(--purple);transform:translateY(-2px)}
+.hero{text-align:center;margin:0 auto 30px;max-width:760px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(139,92,246,.35);
+  border-radius:99px;color:#c7b5ff;background:rgba(139,92,246,.10);font-size:12px;font-weight:750;letter-spacing:1.2px
 }
-
-.checkbox {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 10px 0 25px;
+.eyebrow i{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(34px,6vw,58px);letter-spacing:-2.6px;line-height:1.05;margin:20px 0 13px}
+.gradient-text{background:linear-gradient(100deg,#c5a7ff 5%,#7d9cff 55%,#5de0e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--muted);font-size:16px;line-height:1.7}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:20px;align-items:start}
+.panel{
+  background:linear-gradient(155deg,rgba(20,30,53,.96),rgba(12,19,35,.96));
+  border:1px solid var(--line);border-radius:23px;padding:25px;box-shadow:var(--shadow);
+  backdrop-filter:blur(16px)
 }
-
-.checkbox input { width: 17px; height: 17px; }
-
-button {
-    padding: 14px;
-    background: #263449;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s;
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.panel h2{font-size:18px;margin:0;letter-spacing:-.3px}
+.panel-kicker{color:var(--muted);font-size:12px;margin-top:5px}
+.step-badge{font-size:11px;font-weight:800;color:#c9b8ff;background:rgba(139,92,246,.14);padding:7px 10px;border-radius:8px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:17px}
+label{display:block;font-size:13px;font-weight:700;color:#dce4f7;margin-bottom:9px}
+.input-wrap{position:relative}
+input[type=number]{
+  width:100%;padding:14px 14px;border:1px solid #344360;border-radius:12px;
+  background:#0b1222;color:var(--text);outline:none;font-size:16px;transition:.2s
 }
-
-button:hover { filter: brightness(1.2); }
-
-.generate {
-    width: 100%;
-    padding: 16px;
-    background: linear-gradient(135deg,#7c3aed,#4f46e5);
+input[type=number]:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 19px}
+.preset{
+  padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:#121d33;color:#bdc9df;
+  font-size:12px;transition:.2s
 }
-
-.results {
-    margin-top: 30px;
-    padding-top: 25px;
-    border-top: 1px solid #263247;
+.preset:hover,.preset.active{border-color:var(--purple);background:rgba(139,92,246,.16);color:#e5dcff}
+.option-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 14px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(9,15,29,.55);margin:0 0 18px}
+.check-label{display:flex;align-items:center;gap:10px;margin:0;color:#dce4f7;font-size:13px}
+.check-label input{accent-color:var(--purple);width:17px;height:17px}
+.hint{font-size:11px;color:var(--muted)}
+.primary-btn{
+  width:100%;border:0;border-radius:13px;padding:16px 18px;color:white;font-size:15px;font-weight:850;
+  background:linear-gradient(100deg,#8755ef,#526ff4);box-shadow:0 12px 28px rgba(91,83,225,.28);
+  transition:transform .2s,filter .2s
 }
-
-.results h2 { margin-bottom: 18px; }
-
-.number-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(75px,1fr));
-    gap: 12px;
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.primary-btn:active{transform:translateY(0)}
+.error{margin-top:14px;padding:12px 14px;border:1px solid rgba(255,124,145,.35);background:rgba(255,124,145,.09);color:#ffb1bd;border-radius:11px;font-size:13px}
+.result-panel{min-height:100%}
+.empty-state{min-height:290px;display:grid;place-items:center;text-align:center;padding:25px;color:var(--muted)}
+.empty-icon{width:68px;height:68px;border-radius:22px;margin:0 auto 16px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(79,124,255,.15));font-size:29px}
+.empty-state h3{color:var(--text);font-size:17px;margin:0 0 8px}
+.empty-state p{font-size:13px;line-height:1.6;max-width:260px;margin:0}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.result-count{color:var(--muted);font-size:12px}
+.number-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:10px}
+.number-card{
+  min-height:58px;display:grid;place-items:center;border:1px solid #354466;border-radius:12px;
+  background:linear-gradient(145deg,#1b2947,#131e35);color:#d8caff;font-size:22px;font-weight:850;
+  animation:popIn .35s both;transition:transform .2s,border-color .2s
 }
-
-.number {
-    background: #1e293b;
-    border: 1px solid #374151;
-    border-radius: 10px;
-    padding: 17px 10px;
-    text-align: center;
-    color: #c4b5fd;
-    font-size: 22px;
-    font-weight: bold;
+.number-card:hover{transform:translateY(-3px);border-color:var(--purple)}
+@keyframes popIn{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}
+.stat{padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(8,14,27,.55);min-width:0}
+.stat span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.stat strong{font-size:17px;overflow-wrap:anywhere}
+.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.result-actions button{flex:1;min-width:105px}
+.secondary-btn{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#17233c;color:#e4eaff;font-size:12px;font-weight:750}
+.secondary-btn:hover{border-color:var(--purple)}
+.section{margin-top:20px}
+.section .panel-head{margin-bottom:15px}
+.history-list{display:grid;gap:9px}
+.history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;
+  background:rgba(8,14,27,.5);border:1px solid var(--line);border-radius:12px}
+.history-info{min-width:0}
+.history-info strong{display:block;font-size:13px}
+.history-info span{display:block;color:var(--muted);font-size:11px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:550px}
+.history-actions{display:flex;gap:6px;flex-shrink:0}
+.history-actions button{padding:7px 9px;font-size:11px}
+.no-history{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+.footer{text-align:center;color:#73809b;font-size:11px;margin:28px 0 0;line-height:1.8}
+.footer b{color:#b6a3ff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  padding:11px 16px;border:1px solid #43547a;border-radius:12px;background:#17233c;color:white;font-size:13px;
+  box-shadow:var(--shadow);transition:.25s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[dir=rtl] body{text-align:right}
+[dir=rtl] .topbar,[dir=rtl] .panel-head,[dir=rtl] .result-top,[dir=rtl] .option-row,[dir=rtl] .history-item{direction:rtl}
+[dir=rtl] .check-label{flex-direction:row-reverse}
+body.light{
+  --bg:#edf1ff;--surface:#fff;--surface2:#f6f7ff;--line:#dce2f2;--text:#17213a;--muted:#68748e;
+  background:radial-gradient(ellipse at 12% 5%,rgba(139,92,246,.13),transparent 36%),#edf1ff;color:var(--text)
 }
-
-.actions { display: flex; gap: 12px; margin-top: 20px; }
-.actions button { flex: 1; }
-
-.footer {
-    text-align: center;
-    margin-top: 28px;
-    color: #6b7280;
-    font-size: 12px;
+body.light .panel{background:rgba(255,255,255,.94);box-shadow:0 20px 60px rgba(52,68,120,.12)}
+body.light input[type=number],body.light .option-row,body.light .stat,body.light .history-item{background:#f7f8ff;color:#17213a}
+body.light label,body.light .check-label{color:#293653}
+body.light .preset,body.light .secondary-btn{background:#f0f2ff;color:#364365}
+body.light .number-card{background:linear-gradient(145deg,#f0ebff,#eaf0ff);color:#4b3b91;border-color:#d8d8f4}
+body.light .empty-state h3{color:#17213a}
+@media(max-width:820px){.main-grid{grid-template-columns:1fr}.topbar{margin-bottom:26px}}
+@media(max-width:520px){
+ body{padding:17px 12px 35px}.topbar{align-items:flex-start}.brand-name{font-size:18px}
+ .top-actions{gap:6px}.icon-btn{padding:9px 10px}.panel{padding:19px;border-radius:18px}
+ .field-grid{gap:10px}h1{letter-spacing:-1.6px}.hero p{font-size:14px}
+ .stats-grid{gap:7px}.stat strong{font-size:15px}.history-item{align-items:flex-start}
+ .history-info span{max-width:190px}
 }
-
-.error { color: #fca5a5; margin-top: 15px; }
-
-#menu-button {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1001;
-    background: #2563eb;
-    font-size: 24px;
-    padding: 12px 18px;
-}
-
-#side-menu {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 350px;
-    max-width: 85%;
-    height: 100vh;
-    overflow-y: auto;
-    background: #111827;
-    color: white;
-    padding: 30px;
-    z-index: 1002;
-    transform: translateX(100%);
-    transition: transform .3s ease;
-    box-shadow: -5px 0 20px rgba(0,0,0,.4);
-}
-
-#side-menu.open { transform: translateX(0); }
-#side-menu button { display: block; width: 100%; margin: 12px 0; }
-#side-menu h2 { margin: 20px 0 35px; }
-#side-menu h3 { margin: 25px 0 15px; }
-#side-menu hr { border: 0; border-top: 1px solid #374151; margin: 25px 0; }
-
-#close-menu { text-align: right; font-size: 22px; }
-
-.music-panel {
-    margin-top: 25px;
-    padding: 18px;
-    background: #1e293b;
-    border-radius: 12px;
-}
-
-.music-panel button { width: 100%; margin-top: 12px; }
-
-body.light { background: #eef2ff; color: #111827; }
-body.light .container,
-body.light #side-menu { background: white; color: #111827; }
-body.light .description,
-body.light label { color: #4b5563; }
-body.light input[type="number"] { background: #f3f4f6; color: #111827; }
-body.light .number { background: #e0e7ff; color: #3730a3; }
-body.light .music-panel { background: #e5e7eb; }
-
-[dir="rtl"] { direction: rtl; }
-[dir="rtl"] #menu-button { right: auto; left: 20px; }
-[dir="rtl"] #side-menu { right: auto; left: 0; transform: translateX(-100%); }
-[dir="rtl"] #side-menu.open { transform: translateX(0); }
-
-@media(max-width:500px) {
-    .container { padding: 25px 20px; }
-    h1 { font-size: 26px; }
-    body { padding: 12px; }
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Numera home">
+      <span class="logo">N</span><span><span class="brand-name">NUMERA</span><span class="brand-sub">SMART NUMBER TOOLS</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="languageBtn" type="button" aria-label="Change language">SV</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀</button>
+    </div>
+  </header>
 
-<button id="menu-button" onclick="toggleMenu()">☰</button>
+  <section class="hero">
+    <div class="eyebrow"><i></i><span data-i18n="eyebrow">SMART RANDOM GENERATOR</span></div>
+    <h1><span data-i18n="heroA">Random numbers.</span><br><span class="gradient-text" data-i18n="heroB">Made simple.</span></h1>
+    <p data-i18n="intro">Generate fair random numbers in seconds. Set your range, choose how many you need, and explore your results.</p>
+  </section>
 
-<div id="side-menu">
-    <button id="close-menu" onclick="toggleMenu()">✕</button>
-    <h2 data-i18n="menu">Menu</h2>
+  <main class="main-grid">
+    <section class="panel">
+      <div class="panel-head"><div><h2 data-i18n="setup">Generator settings</h2><div class="panel-kicker" data-i18n="setupSub">Choose your number range</div></div><span class="step-badge">01 / SETUP</span></div>
+      <form method="POST" id="generatorForm">
+        <div class="field-grid">
+          <div class="field"><label for="min_num" data-i18n="minimum">Minimum number</label><input type="number" id="min_num" name="min_num" value="{{ min_num if min_num is not none else 1 }}" required></div>
+          <div class="field"><label for="max_num" data-i18n="maximum">Maximum number</label><input type="number" id="max_num" name="max_num" value="{{ max_num if max_num is not none else 100 }}" required></div>
+        </div>
+        <div class="field"><label for="amount" data-i18n="amount">How many numbers?</label><input type="number" id="amount" name="amount" min="1" max="100" value="{{ amount if amount is not none else 10 }}" required></div>
+        <label data-i18n="presets">Quick presets</label>
+        <div class="presets">
+          <button class="preset" type="button" data-min="1" data-max="10">1–10</button>
+          <button class="preset" type="button" data-min="1" data-max="100">1–100</button>
+          <button class="preset" type="button" data-min="1" data-max="1000">1–1,000</button>
+          <button class="preset" type="button" data-min="0" data-max="99">0–99</button>
+        </div>
+        <div class="option-row">
+          <label class="check-label"><input type="checkbox" name="unique" id="unique" value="on" {% if unique %}checked{% endif %}><span data-i18n="unique">No repeated numbers</span></label>
+          <span class="hint" data-i18n="uniqueHint">Each number appears once</span>
+        </div>
+        <button class="primary-btn" type="submit"><span data-i18n="generate">Generate numbers</span> <span aria-hidden="true">→</span></button>
+      </form>
+      {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    </section>
 
-    <h3 data-i18n="language">🌍 Language</h3>
-    <button onclick="changeLanguage('sv')">🇸🇪 Svenska</button>
-    <button onclick="changeLanguage('en')">🇬🇧 English</button>
-    <button onclick="changeLanguage('ar')">🇸🇦 العربية</button>
+    <section class="panel result-panel" id="resultsPanel">
+      <div class="panel-head"><div><h2 data-i18n="resultsTitle">Your results</h2><div class="panel-kicker" data-i18n="resultsSub">Your generated numbers appear here</div></div><span class="step-badge">02 / RESULTS</span></div>
+      {% if numbers %}
+      <div id="resultContent">
+        <div class="result-top"><strong data-i18n="generated">Generated numbers</strong><span class="result-count" id="resultCount"></span></div>
+        <div class="number-list" id="numberList">
+          {% for number in numbers %}<div class="number-card">{{ number }}</div>{% endfor %}
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><span data-i18n="statCount">Count</span><strong id="statCount">—</strong></div>
+          <div class="stat"><span data-i18n="statSum">Sum</span><strong id="statSum">—</strong></div>
+          <div class="stat"><span data-i18n="statAverage">Average</span><strong id="statAverage">—</strong></div>
+        </div>
+        <div class="result-actions">
+          <button class="secondary-btn" type="button" id="sortBtn" data-i18n="sort">Sort ↑</button>
+          <button class="secondary-btn" type="button" id="copyBtn" data-i18n="copy">Copy</button>
+          <button class="secondary-btn" type="button" id="txtBtn">TXT</button>
+          <button class="secondary-btn" type="button" id="csvBtn">CSV</button>
+        </div>
+      </div>
+      {% else %}
+      <div class="empty-state" id="emptyState"><div><div class="empty-icon">✦</div><h3 data-i18n="emptyTitle">Ready when you are</h3><p data-i18n="emptyText">Choose your settings and press generate. Your numbers and statistics will show up here.</p></div></div>
+      {% endif %}
+    </section>
+  </main>
 
-    <hr>
-    <h3 data-i18n="settings">⚙️ Settings</h3>
-    <button onclick="toggleTheme()" data-i18n="theme">🌙 Dark / Light Mode</button>
-    <button onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'});toggleMenu()" data-i18n="musicSettings">🎵 Music Settings</button>
-    <button onclick="showAbout()" data-i18n="about">ℹ️ About</button>
+  <section class="panel section">
+    <div class="panel-head"><div><h2 data-i18n="historyTitle">Recent history</h2><div class="panel-kicker" data-i18n="historySub">Saved in this browser on this device</div></div><button class="small-btn" id="clearHistory" type="button" data-i18n="clear">Clear</button></div>
+    <div class="history-list" id="historyList"><div class="no-history" data-i18n="noHistory">No saved results yet. Generate your first set!</div></div>
+  </section>
+
+  <footer class="footer">© <span id="year"></span> <b>NUMERA</b> · <span data-i18n="footer">A smarter way to pick random numbers.</span><br><span data-i18n="privacy">Your history stays in this browser.</span></footer>
 </div>
-
-<main class="container">
-    <div class="tag">✦ SMART TOOL</div>
-
-    <h1 data-i18n="title">Random Number Generator</h1>
-    <p class="description" data-i18n="description">
-        Generate random numbers instantly. Customize your range and choose how many numbers you need.
-    </p>
-
-    <form method="POST" id="generatorForm">
-        <div class="field">
-            <label for="min_num" data-i18n="minimum">Minimum number</label>
-            <input type="number" id="min_num" name="min_num"
-                   value="{{ min_num if min_num is not none else 0 }}" required>
-        </div>
-
-        <div class="field">
-            <label for="max_num" data-i18n="maximum">Maximum number</label>
-            <input type="number" id="max_num" name="max_num"
-                   value="{{ max_num if max_num is not none else '' }}"
-                   placeholder="Enter maximum number" required>
-        </div>
-
-        <div class="field">
-            <label for="amount" data-i18n="amount">Amount of numbers</label>
-            <input type="number" id="amount" name="amount" min="1" max="100"
-                   value="{{ amount if amount is not none else '' }}"
-                   placeholder="How many numbers?" required>
-        </div>
-
-        <label class="checkbox">
-            <input type="checkbox" name="unique" value="on"
-                   {% if unique %}checked{% endif %}>
-            <span data-i18n="unique">Don't repeat numbers</span>
-        </label>
-
-        <button class="generate" type="submit" data-i18n="generate">
-            Generate Numbers →
-        </button>
-    </form>
-
-    {% if error %}
-    <p class="error">{{ error }}</p>
-    {% endif %}
-
-    {% if numbers %}
-    <section class="results">
-        <h2 data-i18n="results">Generated Numbers</h2>
-        <div class="number-list">
-            {% for number in numbers %}
-            <div class="number">{{ number }}</div>
-            {% endfor %}
-        </div>
-
-        <div class="actions">
-            <button type="button" onclick="copyNumbers()" data-i18n="copy">Copy Results</button>
-            <button type="button" onclick="document.getElementById('generatorForm').requestSubmit()" data-i18n="again">Generate Again ↻</button>
-        </div>
-    </section>
-    {% endif %}
-
-    <div class="footer">Random Number Generator · Simple & Powerful</div>
-
-    <section class="music-panel" id="music">
-        <h2>🇸🇾 Syria Janna</h2>
-        <p>Assala Nasri</p>
-        <div id="youtube-player"></div>
-        <button type="button" onclick="toggleMusic()">▶ تشغيل / إيقاف الموسيقى</button>
-    </section>
-</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const translations = {
-    en: {
-        menu:"Menu", language:"🌍 Language", settings:"⚙️ Settings",
-        theme:"🌙 Dark / Light Mode", musicSettings:"🎵 Music Settings",
-        about:"ℹ️ About", title:"Random Number Generator",
-        description:"Generate random numbers instantly. Customize your range and choose how many numbers you need.",
-        minimum:"Minimum number", maximum:"Maximum number",
-        amount:"Amount of numbers", unique:"Don't repeat numbers",
-        generate:"Generate Numbers →", results:"Generated Numbers",
-        copy:"Copy Results", again:"Generate Again ↻",
-        maxPlaceholder:"Enter maximum number", amountPlaceholder:"How many numbers?"
-    },
-    sv: {
-        menu:"Meny", language:"🌍 Språk", settings:"⚙️ Inställningar",
-        theme:"🌙 Mörkt / Ljust läge", musicSettings:"🎵 Musikinställningar",
-        about:"ℹ️ Om verktyget", title:"Slumptalsgenerator",
-        description:"Skapa slumpmässiga tal direkt. Anpassa intervallet och välj hur många tal du behöver.",
-        minimum:"Minsta tal", maximum:"Största tal",
-        amount:"Antal tal", unique:"Upprepa inte tal",
-        generate:"Skapa tal →", results:"Genererade tal",
-        copy:"Kopiera resultat", again:"Skapa igen ↻",
-        maxPlaceholder:"Ange största tal", amountPlaceholder:"Hur många tal?"
-    },
-    ar: {
-        menu:"القائمة", language:"🌍 اللغة", settings:"⚙️ الإعدادات",
-        theme:"🌙 الوضع الداكن / الفاتح", musicSettings:"🎵 إعدادات الموسيقى",
-        about:"ℹ️ حول الأداة", title:"مولّد الأرقام العشوائية",
-        description:"أنشئ أرقامًا عشوائية فورًا. اختر نطاق الأرقام وعدد الأرقام التي تحتاجها.",
-        minimum:"الحد الأدنى", maximum:"الحد الأقصى",
-        amount:"عدد الأرقام", unique:"عدم تكرار الأرقام",
-        generate:"إنشاء الأرقام ←", results:"الأرقام الناتجة",
-        copy:"نسخ النتائج", again:"إنشاء مرة أخرى ↻",
-        maxPlaceholder:"أدخل الحد الأقصى", amountPlaceholder:"كم عدد الأرقام؟"
-    }
+const translations={
+ sv:{
+  eyebrow:"SMART SLUMPTALSGENERATOR",heroA:"Slumpmässiga tal.",heroB:"Enkelt och smart.",
+  intro:"Skapa slumpmässiga tal på några sekunder. Välj intervall, antal och utforska resultatet.",
+  setup:"Generatorinställningar",setupSub:"Välj ditt talintervall",minimum:"Minsta tal",maximum:"Största tal",
+  amount:"Hur många tal?",presets:"Snabbval",unique:"Inga upprepade tal",uniqueHint:"Varje tal visas en gång",
+  generate:"Skapa tal",resultsTitle:"Dina resultat",resultsSub:"Dina genererade tal visas här",generated:"Genererade tal",
+  statCount:"Antal",statSum:"Summa",statAverage:"Medelvärde",sort:"Sortera ↑",copy:"Kopiera",
+  emptyTitle:"Redo när du är",emptyText:"Välj inställningar och tryck på skapa. Dina tal och din statistik visas här.",
+  historyTitle:"Senaste historik",historySub:"Sparas i webbläsaren på den här enheten",clear:"Rensa",
+  noHistory:"Inga sparade resultat ännu. Skapa din första serie!",footer:"Ett smartare sätt att välja slumpmässiga tal.",
+  privacy:"Din historik sparas bara i den här webbläsaren.",copied:"Resultatet har kopierats!",
+  copyError:"Kunde inte kopiera. Markera och kopiera manuellt.",cleared:"Historiken har rensats.",
+  loaded:"Resultatet har öppnats.",downloaded:"Nedladdningen startade.",restore:"Öppna",remove:"Ta bort",
+  sortDown:"Sortera ↓",sortUp:"Sortera ↑",range:"Intervall",numbers:"tal",date:"Sparat",
+  languageName:"SV"
+ },
+ en:{
+  eyebrow:"SMART RANDOM GENERATOR",heroA:"Random numbers.",heroB:"Made simple.",
+  intro:"Generate fair random numbers in seconds. Set your range, choose how many you need, and explore your results.",
+  setup:"Generator settings",setupSub:"Choose your number range",minimum:"Minimum number",maximum:"Maximum number",
+  amount:"How many numbers?",presets:"Quick presets",unique:"No repeated numbers",uniqueHint:"Each number appears once",
+  generate:"Generate numbers",resultsTitle:"Your results",resultsSub:"Your generated numbers appear here",generated:"Generated numbers",
+  statCount:"Count",statSum:"Sum",statAverage:"Average",sort:"Sort ↑",copy:"Copy",
+  emptyTitle:"Ready when you are",emptyText:"Choose your settings and press generate. Your numbers and statistics will show up here.",
+  historyTitle:"Recent history",historySub:"Saved in this browser on this device",clear:"Clear",
+  noHistory:"No saved results yet. Generate your first set!",footer:"A smarter way to pick random numbers.",
+  privacy:"Your history stays in this browser.",copied:"Results copied!",copyError:"Could not copy. Please copy manually.",
+  cleared:"History cleared.",loaded:"Result loaded.",downloaded:"Download started.",restore:"Open",remove:"Delete",
+  sortDown:"Sort ↓",sortUp:"Sort ↑",range:"Range",numbers:"numbers",date:"Saved",
+  languageName:"EN"
+ },
+ ar:{
+  eyebrow:"مولّد أرقام عشوائية ذكي",heroA:"أرقام عشوائية.",heroB:"بسهولة وذكاء.",
+  intro:"أنشئ أرقامًا عشوائية خلال ثوانٍ. اختر النطاق والعدد ثم استكشف النتائج.",
+  setup:"إعدادات المولّد",setupSub:"اختر نطاق الأرقام",minimum:"الحد الأدنى",maximum:"الحد الأقصى",
+  amount:"كم عدد الأرقام؟",presets:"اختيارات سريعة",unique:"منع تكرار الأرقام",uniqueHint:"يظهر كل رقم مرة واحدة",
+  generate:"إنشاء الأرقام",resultsTitle:"النتائج",resultsSub:"ستظهر الأرقام التي أنشأتها هنا",generated:"الأرقام الناتجة",
+  statCount:"العدد",statSum:"المجموع",statAverage:"المتوسط",sort:"ترتيب ↑",copy:"نسخ",
+  emptyTitle:"جاهز للبدء",emptyText:"اختر الإعدادات واضغط إنشاء. ستظهر الأرقام والإحصائيات هنا.",
+  historyTitle:"السجل الأخير",historySub:"يُحفظ في هذا المتصفح على هذا الجهاز",clear:"مسح",
+  noHistory:"لا توجد نتائج محفوظة بعد. أنشئ مجموعتك الأولى!",footer:"طريقة أذكى لاختيار الأرقام العشوائية.",
+  privacy:"يبقى السجل محفوظًا في هذا المتصفح.",copied:"تم نسخ النتائج!",copyError:"تعذّر النسخ. انسخ النتائج يدويًا.",
+  cleared:"تم مسح السجل.",loaded:"تم فتح النتيجة.",downloaded:"بدأ التنزيل.",restore:"فتح",remove:"حذف",
+  sortDown:"ترتيب ↓",sortUp:"ترتيب ↑",range:"النطاق",numbers:"أرقام",date:"تاريخ الحفظ",
+  languageName:"AR"
+ }
 };
-
-function changeLanguage(lang) {
-    const t = translations[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.dataset.i18n;
-        if (t[key]) el.textContent = t[key];
-    });
-
-    document.getElementById("max_num").placeholder = t.maxPlaceholder;
-    document.getElementById("amount").placeholder = t.amountPlaceholder;
-
-    localStorage.setItem("siteLanguage", lang);
-    toggleMenu();
+let currentLang=localStorage.getItem("numeraLanguage")||"sv";
+if(!translations[currentLang])currentLang="sv";
+let ascending=true;
+let currentNumbers=[...document.querySelectorAll(".number-card")].map(el=>Number(el.textContent.trim()));
+const $=id=>document.getElementById(id);
+function t(key){return translations[currentLang][key]||translations.en[key]||key}
+function applyLanguage(lang){
+ currentLang=lang;localStorage.setItem("numeraLanguage",lang);
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(t(key))el.textContent=t(key)});
+ $("languageBtn").textContent=t("languageName");
+ if($("sortBtn"))$("sortBtn").textContent=ascending?t("sortUp"):t("sortDown");
+ renderHistory();
 }
-
-function toggleMenu() {
-    document.getElementById("side-menu").classList.toggle("open");
+$("languageBtn").addEventListener("click",()=>applyLanguage(currentLang==="sv"?"en":currentLang==="en"?"ar":"sv"));
+$("themeBtn").addEventListener("click",()=>{
+ document.body.classList.toggle("light");
+ localStorage.setItem("numeraLight",document.body.classList.contains("light"));
+ $("themeBtn").textContent=document.body.classList.contains("light")?"☾":"☀";
+});
+if(localStorage.getItem("numeraLight")==="true"){document.body.classList.add("light");$("themeBtn").textContent="☾"}
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{
+ $("min_num").value=btn.dataset.min;$("max_num").value=btn.dataset.max;
+ document.querySelectorAll(".preset").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+}));
+$("generatorForm").addEventListener("submit",e=>{
+ const min=Number($("min_num").value),max=Number($("max_num").value),amount=Number($("amount").value);
+ if(!Number.isInteger(min)||!Number.isInteger(max)||!Number.isInteger(amount)||min>max||amount<1||amount>100){
+  e.preventDefault();showToast(currentLang==="ar"?"تحقق من القيم المدخلة.":currentLang==="sv"?"Kontrollera dina värden.":"Please check your values.");return;
+ }
+ if($("unique").checked&&amount>(max-min+1)){
+  e.preventDefault();showToast(currentLang==="ar"?"النطاق لا يحتوي على أرقام كافية دون تكرار.":currentLang==="sv"?"Intervallet innehåller inte tillräckligt många unika tal.":"There are not enough unique numbers in this range.");return;
+ }
+});
+function updateStats(){
+ if(!currentNumbers.length)return;
+ const sum=currentNumbers.reduce((a,b)=>a+b,0);
+ $("resultCount").textContent=currentNumbers.length+" "+t("numbers");
+ $("statCount").textContent=currentNumbers.length;
+ $("statSum").textContent=sum.toLocaleString();
+ $("statAverage").textContent=(sum/currentNumbers.length).toLocaleString(undefined,{maximumFractionDigits:2});
 }
-
-function toggleTheme() {
-    document.body.classList.toggle("light");
-    localStorage.setItem("lightTheme", document.body.classList.contains("light"));
+function paintNumbers(){
+ const list=$("numberList");if(!list)return;
+ list.innerHTML="";
+ currentNumbers.forEach((n,i)=>{const card=document.createElement("div");card.className="number-card";card.style.animationDelay=(i*25)+"ms";card.textContent=n;list.appendChild(card)});
+ updateStats();
 }
-
-function showAbout() {
-    const lang = localStorage.getItem("siteLanguage") || "en";
-    const messages = {
-        en:"A simple tool to generate random numbers.",
-        sv:"Ett enkelt verktyg för att skapa slumpmässiga tal.",
-        ar:"أداة بسيطة لإنشاء أرقام عشوائية."
-    };
-    alert(messages[lang]);
+function showToast(message){const toast=$("toast");toast.textContent=message;toast.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2400)}
+function getHistory(){try{return JSON.parse(localStorage.getItem("numeraHistory")||"[]")}catch(e){return []}}
+function saveHistory(){
+ if(!currentNumbers.length)return;
+ const entry={id:Date.now(),numbers:[...currentNumbers],min:$("min_num").value,max:$("max_num").value,amount:currentNumbers.length,date:new Date().toLocaleString()};
+ let history=getHistory();history.unshift(entry);history=history.slice(0,12);
+ localStorage.setItem("numeraHistory",JSON.stringify(history));renderHistory();
 }
-
-function copyNumbers() {
-    const numbers = [...document.querySelectorAll(".number")]
-        .map(item => item.textContent.trim()).join(", ");
-
-    navigator.clipboard.writeText(numbers)
-        .then(() => alert("Copied!"))
-        .catch(() => alert("Could not copy numbers."));
+function renderHistory(){
+ const list=$("historyList");if(!list)return;
+ const history=getHistory();list.innerHTML="";
+ if(!history.length){const empty=document.createElement("div");empty.className="no-history";empty.textContent=t("noHistory");list.appendChild(empty);return}
+ history.forEach(entry=>{
+  const row=document.createElement("div");row.className="history-item";
+  const info=document.createElement("div");info.className="history-info";
+  const title=document.createElement("strong");title.textContent=entry.amount+" "+t("numbers")+" · "+t("range")+" "+entry.min+"–"+entry.max;
+  const detail=document.createElement("span");detail.textContent=entry.numbers.join(", ")+" · "+entry.date;
+  info.append(title,detail);
+  const actions=document.createElement("div");actions.className="history-actions";
+  const open=document.createElement("button");open.className="secondary-btn";open.textContent=t("restore");open.addEventListener("click",()=>restoreHistory(entry.id));
+  const del=document.createElement("button");del.className="secondary-btn";del.textContent=t("remove");del.addEventListener("click",()=>deleteHistory(entry.id));
+  actions.append(open,del);row.append(info,actions);list.appendChild(row);
+ });
 }
-
-const savedLanguage = localStorage.getItem("siteLanguage") || "en";
-changeLanguage(savedLanguage);
-
-if (localStorage.getItem("lightTheme") === "true") {
-    document.body.classList.add("light");
+function restoreHistory(id){
+ const entry=getHistory().find(x=>x.id===id);if(!entry)return;
+ currentNumbers=[...entry.numbers];$("min_num").value=entry.min;$("max_num").value=entry.max;$("amount").value=entry.amount;
+ let result=$("resultContent");
+ if(!result){$("emptyState")?.remove();const host=$("resultsPanel");result=document.createElement("div");result.id="resultContent";result.innerHTML='<div class="result-top"><strong data-i18n="generated"></strong><span class="result-count" id="resultCount"></span></div><div class="number-list" id="numberList"></div><div class="stats-grid"><div class="stat"><span data-i18n="statCount"></span><strong id="statCount">—</strong></div><div class="stat"><span data-i18n="statSum"></span><strong id="statSum">—</strong></div><div class="stat"><span data-i18n="statAverage"></span><strong id="statAverage">—</strong></div></div><div class="result-actions"><button class="secondary-btn" type="button" id="sortBtn"></button><button class="secondary-btn" type="button" id="copyBtn"></button><button class="secondary-btn" type="button" id="txtBtn">TXT</button><button class="secondary-btn" type="button" id="csvBtn">CSV</button></div>';host.appendChild(result);applyLanguage(currentLang);wireResultButtons()}
+ paintNumbers();$("resultsPanel").scrollIntoView({behavior:"smooth",block:"center"});showToast(t("loaded"));
 }
+function deleteHistory(id){localStorage.setItem("numeraHistory",JSON.stringify(getHistory().filter(x=>x.id!==id)));renderHistory()}
+$("clearHistory").addEventListener("click",()=>{localStorage.removeItem("numeraHistory");renderHistory();showToast(t("cleared"))});
+function wireResultButtons(){
+ $("sortBtn")?.addEventListener("click",()=>{ascending=!ascending;currentNumbers.sort((a,b)=>ascending?a-b:b-a);paintNumbers();$("sortBtn").textContent=ascending?t("sortUp"):t("sortDown")});
+ $("copyBtn")?.addEventListener("click",copyResults);
+ $("txtBtn")?.addEventListener("click",()=>downloadFile("numera-results.txt",currentNumbers.join("\n"),"text/plain"));
+ $("csvBtn")?.addEventListener("click",()=>downloadFile("numera-results.csv","Number\n"+currentNumbers.join("\n"),"text/csv"));
+}
+async function copyResults(){
+ try{await navigator.clipboard.writeText(currentNumbers.join(", "));showToast(t("copied"))}
+ catch(e){showToast(t("copyError"))}
+}
+function downloadFile(filename,content,type){
+ const blob=new Blob([content],{type:type+";charset=utf-8"});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast(t("downloaded"));
+}
+wireResultButtons();
+if(currentNumbers.length){updateStats();saveHistory()}
+renderHistory();applyLanguage(currentLang);
+$("year").textContent=new Date().getFullYear();
 </script>
-
-<script src="https://www.youtube.com/iframe_api"></script>
-<script>
-let player;
-let musicPlaying = false;
-
-function onYouTubeIframeAPIReady() {
-    player = new YT.Player("youtube-player", {
-        height: "200",
-        width: "100%",
-        videoId: "2EQO9pj1mVo",
-        playerVars: { controls: 1, autoplay: 0, rel: 0 }
-    });
-}
-
-function toggleMusic() {
-    if (!player) return;
-    if (!musicPlaying) {
-        player.playVideo();
-        musicPlaying = true;
-    } else {
-        player.pauseVideo();
-        musicPlaying = false;
-    }
-}
-</script>
-
 </body>
 </html>
