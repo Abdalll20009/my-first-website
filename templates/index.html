@@ -2,195 +2,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random Number Generator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Number Generator</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #080b14;
-            color: white;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 25px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #080b14;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    transition: background .3s, color .3s;
+}
 
-        .container {
-            width: 100%;
-            max-width: 650px;
-            background: #111827;
-            border: 1px solid #263247;
-            border-radius: 22px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,.4);
-        }
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: #111827;
+    border: 1px solid #263247;
+    border-radius: 22px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
 
-        .tag {
-            display: inline-block;
-            background: #29204f;
-            color: #b9a5ff;
-            padding: 9px 16px;
-            border-radius: 20px;
-            margin-bottom: 22px;
-            font-size: 13px;
-        }
+.tag {
+    display: inline-block;
+    background: #29204f;
+    color: #b9a5ff;
+    padding: 9px 16px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
 
-        h1 {
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
+h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
 
-        .description {
-            color: #9ca3af;
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
+.description {
+    color: #9ca3af;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
 
-        .field {
-            margin-bottom: 22px;
-        }
+.field {
+    margin-bottom: 22px;
+}
 
-        label {
-            display: block;
-            margin-bottom: 10px;
-            color: #d1d5db;
-            font-size: 14px;
-        }
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #d1d5db;
+    font-size: 14px;
+}
 
-        input {
-            width: 100%;
-            padding: 15px;
-            background: #080d18;
-            border: 1px solid #374151;
-            border-radius: 10px;
-            color: white;
-            font-size: 16px;
-            outline: none;
-        }
+input {
+    width: 100%;
+    padding: 15px;
+    background: #080d18;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
 
-        input:focus {
-            border-color: #8b5cf6;
-            box-shadow: 0 0 0 3px rgba(139,92,246,.15);
-        }
+input:focus {
+    border-color: #8b5cf6;
+}
 
-        .checkbox {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 10px 0 25px;
-            color: #d1d5db;
-            font-size: 14px;
-        }
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 25px;
+    color: #d1d5db;
+    font-size: 14px;
+}
 
-        .checkbox input {
-            width: 17px;
-            height: 17px;
-            accent-color: #8b5cf6;
-        }
+.checkbox input {
+    width: 17px;
+    height: 17px;
+}
 
-        button {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg,#7c3aed,#4f46e5);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: .3s;
-        }
+button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg,#7c3aed,#4f46e5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
 
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(124,58,237,.3);
-        }
+button:hover {
+    transform: translateY(-2px);
+}
 
-        .results {
-            margin-top: 30px;
-            padding-top: 25px;
-            border-top: 1px solid #263247;
-        }
+.results {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #263247;
+}
 
-        .results h2 {
-            font-size: 20px;
-            margin-bottom: 18px;
-        }
+.results h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
 
-        .number-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit,minmax(75px,1fr));
-            gap: 12px;
-        }
+.number-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(75px,1fr));
+    gap: 12px;
+}
 
-        .number {
-            background: #1e293b;
-            border: 1px solid #374151;
-            border-radius: 10px;
-            padding: 17px 10px;
-            text-align: center;
-            color: #c4b5fd;
-            font-size: 22px;
-            font-weight: bold;
-        }
+.number {
+    background: #1e293b;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    padding: 17px 10px;
+    text-align: center;
+    color: #c4b5fd;
+    font-size: 22px;
+    font-weight: bold;
+}
 
-        .actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 20px;
-        }
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
 
-        .actions button {
-            font-size: 14px;
-            padding: 13px 8px;
-        }
+.actions button {
+    font-size: 14px;
+    padding: 13px 8px;
+}
 
-        .copy-btn {
-            background: #263247;
-        }
+.copy-btn {
+    background: #263247;
+}
 
-        .footer {
-            text-align: center;
-            margin-top: 28px;
-            color: #6b7280;
-            font-size: 12px;
-        }
+.footer {
+    text-align: center;
+    margin-top: 28px;
+    color: #6b7280;
+    font-size: 12px;
+}
 
-        .error {
-            color: #fca5a5;
-            margin-top: 15px;
-        }
+.error {
+    color: #fca5a5;
+    margin-top: 15px;
+}
 
-        @media(max-width:500px) {
-            .container {
-                padding: 25px 20px;
-            }
+/* MENU BUTTON */
+#menu-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    width: auto;
+    background: #2563eb;
+    padding: 12px 18px;
+    font-size: 24px;
+}
 
-            h1 {
-                font-size: 26px;
-            }
-        }
-    </style>
+/* MENU BACKGROUND */
+#menu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 1002;
+}
+
+#menu-overlay.show {
+    display: block;
+}
+
+/* SIDE MENU */
+#side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    max-width: 85%;
+    height: 100vh;
+    background: #111827;
+    color: white;
+    padding: 25px;
+    z-index: 1003;
+    transform: translateX(100%);
+    transition: transform .3s ease;
+    box-shadow: -5px 0 20px rgba(0,0,0,.4);
+    overflow-y: auto;
+}
+
+#side-menu.open {
+    transform: translateX(0);
+}
+
+#side-menu button {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 12px;
+    background: #263449;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#side-menu .close-button {
+    width: auto;
+    margin-left: auto;
+    background: #374151;
+    font-size: 20px;
+}
+
+#side-menu h2 {
+    margin: 15px 0 25px;
+}
+
+#side-menu h3 {
+    margin-top: 22px;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+#side-menu hr {
+    border: 0;
+    border-top: 1px solid #374151;
+    margin: 22px 0;
+}
+
+/* MUSIC */
+.music-panel {
+    margin-top: 30px;
+    padding: 20px;
+    background: #1e293b;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.music-panel h2 {
+    margin-bottom: 8px;
+}
+
+.music-panel p {
+    color: #9ca3af;
+    margin-bottom: 15px;
+}
+
+#youtube-player {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* LIGHT MODE */
+body.light {
+    background: #edf2f7;
+    color: #111827;
+}
+
+body.light .container {
+    background: white;
+    border-color: #d1d5db;
+}
+
+body.light .description,
+body.light label {
+    color: #4b5563;
+}
+
+body.light input {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+body.light .music-panel {
+    background: #e5e7eb;
+}
+
+body.light .footer {
+    color: #6b7280;
+}
+
+body.light .number {
+    background: #ede9fe;
+    color: #4c1d95;
+}
+
+body.arabic {
+    direction: rtl;
+}
+
+@media(max-width:500px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
+</style>
 </head>
 
 <body>
+
+<button id="menu-button" onclick="toggleMenu()">☰</button>
+
+<div id="menu-overlay" onclick="toggleMenu()"></div>
+
+<div id="side-menu">
+    <button class="close-button" onclick="toggleMenu()">✕</button>
+
+    <h2 data-i18n="menu">Menu</h2>
+
+    <h3 data-i18n="language">🌍 Language</h3>
+
+    <button onclick="setLanguage('sv')">🇸🇪 Svenska</button>
+    <button onclick="setLanguage('en')">🇬🇧 English</button>
+    <button onclick="setLanguage('ar')">🇸🇦 العربية</button>
+
+    <hr>
+
+    <h3 data-i18n="settings">⚙️ Settings</h3>
+
+    <button onclick="toggleTheme()" data-i18n="theme">
+        🌙 Dark / Light Mode
+    </button>
+
+    <button onclick="goToMusic()" data-i18n="musicSettings">
+        🎵 Music Settings
+    </button>
+
+    <button onclick="showAbout()" data-i18n="about">
+        ℹ️ About
+    </button>
+</div>
 
 <main class="container">
 
     <div class="tag">✦ SMART TOOL</div>
 
-    <h1>Random Number Generator</h1>
+    <h1 data-i18n="title">Random Number Generator</h1>
 
-    <p class="description">
+    <p class="description" data-i18n="description">
         Generate random numbers instantly.
         Customize your range and choose how many numbers you need.
     </p>
@@ -198,22 +375,23 @@
     <form method="POST" id="generatorForm">
 
         <div class="field">
-            <label for="min_num">Minimum number</label>
+            <label for="min_num" data-i18n="minimum">Minimum number</label>
             <input type="number" id="min_num"
-                   name="min_num" value="{{ min_num if min_num is not none else 0 }}"
+                   name="min_num"
+                   value="{{ min_num if min_num is not none else 0 }}"
                    required>
         </div>
 
         <div class="field">
-            <label for="max_num">Maximum number</label>
+            <label for="max_num" data-i18n="maximum">Maximum number</label>
             <input type="number" id="max_num"
-                   name="max_num" min="1"
+                   name="max_num"
                    value="{{ max_num if max_num is not none else '' }}"
                    placeholder="Enter maximum number" required>
         </div>
 
         <div class="field">
-            <label for="amount">Amount of numbers</label>
+            <label for="amount" data-i18n="amount">Amount of numbers</label>
             <input type="number" id="amount" name="amount"
                    min="1" max="100"
                    value="{{ amount if amount is not none else '' }}"
@@ -222,11 +400,13 @@
 
         <label class="checkbox">
             <input type="checkbox" name="unique"
-                   value="yes" {% if unique %}checked{% endif %}>
-            Don't repeat numbers
+                   value="on" {% if unique %}checked{% endif %}>
+            <span data-i18n="unique">Don't repeat numbers</span>
         </label>
 
-        <button type="submit">Generate Numbers →</button>
+        <button type="submit" data-i18n="generate">
+            Generate Numbers →
+        </button>
 
     </form>
 
@@ -237,7 +417,7 @@
     {% if numbers %}
     <section class="results">
 
-        <h2>Generated Numbers</h2>
+        <h2 data-i18n="results">Generated Numbers</h2>
 
         <div class="number-list" id="numberList">
             {% for number in numbers %}
@@ -247,12 +427,13 @@
 
         <div class="actions">
             <button type="button" class="copy-btn"
-                    onclick="copyNumbers()">
+                    onclick="copyNumbers()" data-i18n="copy">
                 Copy Results
             </button>
 
             <button type="button"
-                    onclick="document.getElementById('generatorForm').requestSubmit()">
+                    onclick="document.getElementById('generatorForm').requestSubmit()"
+                    data-i18n="again">
                 Generate Again ↻
             </button>
         </div>
@@ -260,37 +441,132 @@
     </section>
     {% endif %}
 
-    <div class="footer">
+    <section class="music-panel" id="music-panel">
+        <h2>🇸🇾 Syria Janna</h2>
+        <p>Assala Nasri</p>
+        <div id="youtube-player"></div>
+        <button type="button" onclick="toggleMusic()" data-i18n="musicButton">
+            ▶ Play / Pause Music
+        </button>
+    </section>
+
+    <div class="footer" data-i18n="footer">
         Random Number Generator · Simple & Powerful
     </div>
-</div>
 
-<section class="music-panel">
-    <h2>🇸🇾 Syria Janna</h2>
-    <p>Assala Nasri</p>
-    <div id="youtube-player"></div>
-    <button type="button" onclick="toggleMusic()">
-        ▶ تشغيل / إيقاف الموسيقى
-    </button>
-</section>
-
-</main>
 </main>
 
 <script>
-    function copyNumbers() {
-        const numbers = [...document.querySelectorAll('.number')]
-            .map(item => item.textContent.trim())
-            .join(', ');
+function toggleMenu() {
+    document.getElementById('side-menu').classList.toggle('open');
+    document.getElementById('menu-overlay').classList.toggle('show');
+}
 
-        navigator.clipboard.writeText(numbers)
-            .then(() => alert('Numbers copied successfully!'))
-            .catch(() => alert('Could not copy numbers.'));
+function toggleTheme() {
+    document.body.classList.toggle('light');
+}
+
+function goToMusic() {
+    toggleMenu();
+    document.getElementById('music-panel').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+function showAbout() {
+    alert('Random Number Generator - A simple tool for generating random numbers.');
+}
+
+const translations = {
+    en: {
+        menu: 'Menu',
+        language: '🌍 Language',
+        settings: '⚙️ Settings',
+        theme: '🌙 Dark / Light Mode',
+        musicSettings: '🎵 Music Settings',
+        about: 'ℹ️ About',
+        title: 'Random Number Generator',
+        description: 'Generate random numbers instantly. Customize your range and choose how many numbers you need.',
+        minimum: 'Minimum number',
+        maximum: 'Maximum number',
+        amount: 'Amount of numbers',
+        unique: "Don't repeat numbers",
+        generate: 'Generate Numbers →',
+        results: 'Generated Numbers',
+        copy: 'Copy Results',
+        again: 'Generate Again ↻',
+        musicButton: '▶ Play / Pause Music',
+        footer: 'Random Number Generator · Simple & Powerful'
+    },
+    sv: {
+        menu: 'Meny',
+        language: '🌍 Språk',
+        settings: '⚙️ Inställningar',
+        theme: '🌙 Mörkt / Ljust läge',
+        musicSettings: '🎵 Musikinställningar',
+        about: 'ℹ️ Om sidan',
+        title: 'Slumptalsgenerator',
+        description: 'Skapa slumptal direkt. Anpassa intervallet och välj hur många tal du behöver.',
+        minimum: 'Lägsta tal',
+        maximum: 'Högsta tal',
+        amount: 'Antal tal',
+        unique: 'Upprepa inte talen',
+        generate: 'Skapa slumptal →',
+        results: 'Genererade tal',
+        copy: 'Kopiera resultat',
+        again: 'Skapa igen ↻',
+        musicButton: '▶ Spela / Pausa musik',
+        footer: 'Slumptalsgenerator · Enkel och kraftfull'
+    },
+    ar: {
+        menu: 'القائمة',
+        language: '🌍 اللغة',
+        settings: '⚙️ الإعدادات',
+        theme: '🌙 الوضع الداكن / الفاتح',
+        musicSettings: '🎵 إعدادات الموسيقى',
+        about: 'ℹ️ حول الموقع',
+        title: 'مولّد الأرقام العشوائية',
+        description: 'أنشئ أرقامًا عشوائية فورًا. اختر نطاق الأرقام وعدد الأرقام التي تحتاجها.',
+        minimum: 'الرقم الأصغر',
+        maximum: 'الرقم الأكبر',
+        amount: 'عدد الأرقام',
+        unique: 'عدم تكرار الأرقام',
+        generate: 'إنشاء الأرقام ←',
+        results: 'الأرقام الناتجة',
+        copy: 'نسخ النتائج',
+        again: 'إنشاء مرة أخرى ↻',
+        musicButton: '▶ تشغيل / إيقاف الموسيقى',
+        footer: 'مولّد الأرقام العشوائية · بسيط وقوي'
     }
-</script>
-<script src="https://www.youtube.com/iframe_api"></script>
+};
 
-<script>
+function setLanguage(language) {
+    const words = translations[language];
+
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        if (words[key]) {
+            element.textContent = words[key];
+        }
+    });
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('arabic', language === 'ar');
+
+    toggleMenu();
+}
+
+function copyNumbers() {
+    const numbers = [...document.querySelectorAll('.number')]
+        .map(item => item.textContent.trim())
+        .join(', ');
+
+    navigator.clipboard.writeText(numbers)
+        .then(() => alert('Numbers copied successfully!'))
+        .catch(() => alert('Could not copy numbers.'));
+}
+
 let player;
 let musicPlaying = false;
 
@@ -319,5 +595,8 @@ function toggleMusic() {
     }
 }
 </script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
 </body>
 </html>
