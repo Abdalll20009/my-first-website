@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Generator</title>
+</head>
+<body>
+    <h1>Random Number Generator</h1>
+
+    <form method="POST">
+        <label>Maximum number:</label>
+        <input type="number" name="max_num" min="1" required>
+
+        <br><br>
+
+        <label>Amount of numbers:</label>
+        <input type="number" name="amount" min="1" required>
+
+        <br><br>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if numbers %}
+        <h2>Generated Numbers:</h2>
+        <ul>
+            {% for number in numbers %}
+                <li>{{ number }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
