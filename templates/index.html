@@ -16,7 +16,7 @@
         body {
             font-family: Arial, sans-serif;
             background: #080b14;
-            color: #ffffff;
+            color: white;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -31,17 +31,17 @@
             border: 1px solid #263247;
             border-radius: 22px;
             padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            box-shadow: 0 20px 60px rgba(0,0,0,.4);
         }
 
         .tag {
             display: inline-block;
             background: #29204f;
             color: #b9a5ff;
-            padding: 8px 14px;
+            padding: 9px 16px;
             border-radius: 20px;
-            font-size: 13px;
             margin-bottom: 22px;
+            font-size: 13px;
         }
 
         h1 {
@@ -52,7 +52,7 @@
         .description {
             color: #9ca3af;
             line-height: 1.7;
-            margin-bottom: 32px;
+            margin-bottom: 30px;
         }
 
         .field {
@@ -75,30 +75,44 @@
             color: white;
             font-size: 16px;
             outline: none;
-            transition: 0.3s;
         }
 
         input:focus {
             border-color: #8b5cf6;
-            box-shadow: 0 0 0 3px rgba(139,92,246,0.15);
+            box-shadow: 0 0 0 3px rgba(139,92,246,.15);
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0 25px;
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        .checkbox input {
+            width: 17px;
+            height: 17px;
+            accent-color: #8b5cf6;
         }
 
         button {
             width: 100%;
             padding: 16px;
-            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            background: linear-gradient(135deg,#7c3aed,#4f46e5);
             color: white;
             border: none;
             border-radius: 10px;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
+            transition: .3s;
         }
 
         button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(124,58,237,0.3);
+            box-shadow: 0 8px 25px rgba(124,58,237,.3);
         }
 
         .results {
@@ -108,13 +122,13 @@
         }
 
         .results h2 {
-            font-size: 19px;
+            font-size: 20px;
             margin-bottom: 18px;
         }
 
         .number-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+            grid-template-columns: repeat(auto-fit,minmax(75px,1fr));
             gap: 12px;
         }
 
@@ -129,6 +143,21 @@
             font-weight: bold;
         }
 
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .actions button {
+            font-size: 14px;
+            padding: 13px 8px;
+        }
+
+        .copy-btn {
+            background: #263247;
+        }
+
         .footer {
             text-align: center;
             margin-top: 28px;
@@ -136,7 +165,12 @@
             font-size: 12px;
         }
 
-        @media (max-width: 500px) {
+        .error {
+            color: #fca5a5;
+            margin-top: 15px;
+        }
+
+        @media(max-width:500px) {
             .container {
                 padding: 25px 20px;
             }
@@ -150,65 +184,140 @@
 
 <body>
 
-    <main class="container">
+<main class="container">
 
-        <div class="tag">✦ SMART TOOL</div>
+    <div class="tag">✦ SMART TOOL</div>
 
-        <h1>Random Number Generator</h1>
+    <h1>Random Number Generator</h1>
 
-        <p class="description">
-            Generate random numbers instantly.
-            Customize your range and choose how many numbers you need.
-        </p>
+    <p class="description">
+        Generate random numbers instantly.
+        Customize your range and choose how many numbers you need.
+    </p>
 
-        <form method="POST">
+    <form method="POST" id="generatorForm">
 
-            <div class="field">
-                <label for="max_num">Maximum number</label>
-                <input
-                    type="number"
-                    id="max_num"
-                    name="max_num"
-                    min="1"
-                    placeholder="Enter maximum number"
-                    required>
-            </div>
-
-            <div class="field">
-                <label for="amount">Amount of numbers</label>
-                <input
-                    type="number"
-                    id="amount"
-                    name="amount"
-                    min="1"
-                    max="100"
-                    placeholder="How many numbers?"
-                    required>
-            </div>
-
-            <button type="submit">
-                Generate Numbers →
-            </button>
-
-        </form>
-
-        {% if numbers %}
-        <section class="results">
-            <h2>Generated Numbers</h2>
-
-            <div class="number-list">
-                {% for number in numbers %}
-                    <div class="number">{{ number }}</div>
-                {% endfor %}
-            </div>
-        </section>
-        {% endif %}
-
-        <div class="footer">
-            Random Number Generator · Simple & Powerful
+        <div class="field">
+            <label for="min_num">Minimum number</label>
+            <input type="number" id="min_num"
+                   name="min_num" value="{{ min_num if min_num is not none else 0 }}"
+                   required>
         </div>
 
-    </main>
+        <div class="field">
+            <label for="max_num">Maximum number</label>
+            <input type="number" id="max_num"
+                   name="max_num" min="1"
+                   value="{{ max_num if max_num is not none else '' }}"
+                   placeholder="Enter maximum number" required>
+        </div>
 
+        <div class="field">
+            <label for="amount">Amount of numbers</label>
+            <input type="number" id="amount" name="amount"
+                   min="1" max="100"
+                   value="{{ amount if amount is not none else '' }}"
+                   placeholder="How many numbers?" required>
+        </div>
+
+        <label class="checkbox">
+            <input type="checkbox" name="unique"
+                   value="yes" {% if unique %}checked{% endif %}>
+            Don't repeat numbers
+        </label>
+
+        <button type="submit">Generate Numbers →</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if numbers %}
+    <section class="results">
+
+        <h2>Generated Numbers</h2>
+
+        <div class="number-list" id="numberList">
+            {% for number in numbers %}
+                <div class="number">{{ number }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="actions">
+            <button type="button" class="copy-btn"
+                    onclick="copyNumbers()">
+                Copy Results
+            </button>
+
+            <button type="button"
+                    onclick="document.getElementById('generatorForm').requestSubmit()">
+                Generate Again ↻
+            </button>
+        </div>
+
+    </section>
+    {% endif %}
+
+    <div class="footer">
+        Random Number Generator · Simple & Powerful
+    </div>
+</div>
+
+<section class="music-panel">
+    <h2>🇸🇾 Syria Janna</h2>
+    <p>Assala Nasri</p>
+    <div id="youtube-player"></div>
+    <button type="button" onclick="toggleMusic()">
+        ▶ تشغيل / إيقاف الموسيقى
+    </button>
+</section>
+
+</main>
+</main>
+
+<script>
+    function copyNumbers() {
+        const numbers = [...document.querySelectorAll('.number')]
+            .map(item => item.textContent.trim())
+            .join(', ');
+
+        navigator.clipboard.writeText(numbers)
+            .then(() => alert('Numbers copied successfully!'))
+            .catch(() => alert('Could not copy numbers.'));
+    }
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+let player;
+let musicPlaying = false;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('youtube-player', {
+        height: '200',
+        width: '100%',
+        videoId: '2EQO9pj1mVo',
+        playerVars: {
+            controls: 1,
+            autoplay: 0,
+            rel: 0
+        }
+    });
+}
+
+function toggleMusic() {
+    if (!player) return;
+
+    if (!musicPlaying) {
+        player.playVideo();
+        musicPlaying = true;
+    } else {
+        player.pauseVideo();
+        musicPlaying = false;
+    }
+}
+</script>
 </body>
 </html>
