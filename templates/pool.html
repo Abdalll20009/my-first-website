@@ -5,11 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NUMERA POOL</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -17,14 +14,10 @@ body {
     padding: 25px 14px 40px;
     color: #f5ead5;
     font-family: Arial, sans-serif;
-    background:
-        radial-gradient(ellipse at 50% 30%, #263a36 0%, #111b1b 55%, #080e12 100%);
+    background: radial-gradient(ellipse at 50% 30%, #263a36 0%, #111b1b 55%, #080e12 100%);
 }
 
-header {
-    text-align: center;
-    margin-bottom: 24px;
-}
+header { text-align: center; margin-bottom: 24px; }
 
 .logo {
     color: #d7ad68;
@@ -40,27 +33,16 @@ header {
     margin-top: 7px;
 }
 
-.game {
-    width: min(1100px, 100%);
-    margin: auto;
-}
+.game { width: min(1100px, 100%); margin: auto; }
 
 .table-shell {
     position: relative;
     padding: clamp(10px, 2.2vw, 24px);
     border-radius: 25px;
     background:
-        repeating-linear-gradient(
-            90deg,
-            rgba(255,255,255,.025) 0px,
-            rgba(0,0,0,.06) 4px,
-            transparent 9px
-        ),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0px, rgba(0,0,0,.06) 4px, transparent 9px),
         linear-gradient(135deg, #d6ad70, #704321 20%, #321b12 48%, #9b6538 75%, #e1bb7d);
-    box-shadow:
-        0 25px 60px rgba(0,0,0,.65),
-        inset 0 2px 4px rgba(255,255,255,.45),
-        inset 0 -5px 10px rgba(0,0,0,.65);
+    box-shadow: 0 25px 60px rgba(0,0,0,.65), inset 0 2px 4px rgba(255,255,255,.45), inset 0 -5px 10px rgba(0,0,0,.65);
     border: 2px solid #d5b078;
 }
 
@@ -102,15 +84,9 @@ canvas {
     min-width: 220px;
 }
 
-.power-control label {
-    color: #d9c6a5;
-    font-size: 13px;
-}
+.power-control label { color: #d9c6a5; font-size: 13px; }
 
-input[type="range"] {
-    width: 140px;
-    accent-color: #d4aa68;
-}
+input[type="range"] { width: 140px; accent-color: #d4aa68; }
 
 button {
     border: 1px solid #c59a5b;
@@ -124,10 +100,7 @@ button {
     transition: .2s;
 }
 
-button:hover {
-    filter: brightness(1.13);
-    transform: translateY(-2px);
-}
+button:hover { filter: brightness(1.13); transform: translateY(-2px); }
 
 button.secondary {
     color: #e8d8bc;
@@ -144,36 +117,15 @@ button.secondary {
 }
 
 @media(max-width: 600px) {
-    body {
-        padding: 15px 7px 25px;
-    }
-
-    .table-shell {
-        padding: 9px;
-        border-radius: 16px;
-    }
-
-    .table-inner {
-        padding: 7px;
-    }
-
-    .controls {
-        gap: 12px;
-        padding: 13px 8px;
-    }
-
-    .power-control {
-        justify-content: center;
-        width: 100%;
-    }
-
-    button {
-        padding: 11px 17px;
-    }
+    body { padding: 15px 7px 25px; }
+    .table-shell { padding: 9px; border-radius: 16px; }
+    .table-inner { padding: 7px; }
+    .controls { gap: 12px; padding: 13px 8px; }
+    .power-control { justify-content: center; width: 100%; }
+    button { padding: 11px 17px; }
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -182,7 +134,6 @@ button.secondary {
 </header>
 
 <main class="game">
-
     <div class="table-shell">
         <div class="table-inner">
             <canvas id="poolCanvas" width="1200" height="650"></canvas>
@@ -195,17 +146,14 @@ button.secondary {
             <input id="power" type="range" min="1" max="100" value="55">
             <span id="powerValue">55%</span>
         </div>
-
         <button id="shootBtn">SHOOT</button>
         <button id="resetBtn" class="secondary">NEW GAME</button>
     </div>
 
     <div class="info" id="status">
         Dra med musen eller fingret för att sikta. Justera kraften och skjut.
-        <br>
-        NUMERA POOL
+        <br>NUMERA POOL
     </div>
-
 </main>
 
 <script>
@@ -218,7 +166,7 @@ const H = canvas.height;
 const ballRadius = 13;
 const left = 48;
 const right = W - 48;
-const top = 48;
+const tableTop = 48;
 const bottom = H - 48;
 
 let balls = [];
@@ -231,56 +179,36 @@ let moving = false;
 let shotPower = 55;
 
 const colors = {
-    1: "#f5d22d",
-    2: "#2864c7",
-    3: "#d93636",
-    4: "#7b42a4",
-    5: "#ed8a24",
-    6: "#238c66",
-    7: "#7e252c",
-    8: "#171717",
-    9: "#f5d22d",
-    10: "#2864c7",
-    11: "#d93636",
-    12: "#7b42a4",
-    13: "#ed8a24",
-    14: "#238c66",
-    15: "#7e252c"
+    1: "#f5d22d", 2: "#2864c7", 3: "#d93636",
+    4: "#7b42a4", 5: "#ed8a24", 6: "#238c66",
+    7: "#7e252c", 8: "#171717", 9: "#f5d22d",
+    10: "#2864c7", 11: "#d93636", 12: "#7b42a4",
+    13: "#ed8a24", 14: "#238c66", 15: "#7e252c"
 };
 
 function createBalls() {
     balls = [];
 
     balls.push({
-        x: W * .28,
-        y: H / 2,
-        vx: 0,
-        vy: 0,
-        number: 0,
-        color: "#f7f5eb",
-        alive: true
+        x: W * .28, y: H / 2,
+        vx: 0, vy: 0,
+        number: 0, color: "#f7f5eb", alive: true
     });
 
     const startX = W * .72;
     const startY = H / 2;
     const spacing = ballRadius * 2.05;
-
     let number = 1;
 
     for (let col = 0; col < 5; col++) {
         for (let row = 0; row <= col; row++) {
-            let x = startX + col * spacing * .87;
-            let y = startY + (row - col / 2) * spacing;
+            const x = startX + col * spacing * .87;
+            const y = startY + (row - col / 2) * spacing;
 
             balls.push({
-                x, y,
-                vx: 0,
-                vy: 0,
-                number,
-                color: colors[number],
-                alive: true
+                x, y, vx: 0, vy: 0,
+                number, color: colors[number], alive: true
             });
-
             number++;
         }
     }
@@ -299,24 +227,17 @@ function drawWood() {
 
     for (let i = 0; i < 80; i++) {
         const y = i * 9;
-        ctx.strokeStyle = i % 2
-            ? "rgba(255,220,160,.07)"
-            : "rgba(35,12,4,.09)";
+        ctx.strokeStyle = i % 2 ? "rgba(255,220,160,.07)" : "rgba(35,12,4,.09)";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(0, y);
-        ctx.bezierCurveTo(
-            W * .3, y - 5,
-            W * .7, y + 7,
-            W, y
-        );
+        ctx.bezierCurveTo(W * .3, y - 5, W * .7, y + 7, W, y);
         ctx.stroke();
     }
 }
 
 function drawPocket(x, y) {
     ctx.save();
-
     ctx.shadowColor = "rgba(0,0,0,.8)";
     ctx.shadowBlur = 12;
 
@@ -329,15 +250,13 @@ function drawPocket(x, y) {
     ctx.beginPath();
     ctx.arc(x, y, 31, 0, Math.PI * 2);
     ctx.fill();
-
     ctx.restore();
 }
 
 function drawTable() {
     drawWood();
 
-    // Inner cushion
-    const cushion = ctx.createLinearGradient(0, top, 0, bottom);
+    const cushion = ctx.createLinearGradient(0, tableTop, 0, bottom);
     cushion.addColorStop(0, "#153b2a");
     cushion.addColorStop(.5, "#0b281c");
     cushion.addColorStop(1, "#071b13");
@@ -345,16 +264,14 @@ function drawTable() {
     ctx.fillStyle = cushion;
     ctx.fillRect(20, 20, W - 40, H - 40);
 
-    // Green cloth
-    const felt = ctx.createLinearGradient(0, top, 0, bottom);
+    const felt = ctx.createLinearGradient(0, tableTop, 0, bottom);
     felt.addColorStop(0, "#08734b");
     felt.addColorStop(.48, "#075e3d");
     felt.addColorStop(1, "#064b32");
 
     ctx.fillStyle = felt;
-    ctx.fillRect(left, top, right - left, bottom - top);
+    ctx.fillRect(left, tableTop, right - left, bottom - tableTop);
 
-    // Soft light on the cloth
     const light = ctx.createRadialGradient(
         W * .48, H * .38, 20,
         W * .48, H * .38, W * .7
@@ -363,41 +280,37 @@ function drawTable() {
     light.addColorStop(1, "rgba(0,0,0,.13)");
 
     ctx.fillStyle = light;
-    ctx.fillRect(left, top, right - left, bottom - top);
+    ctx.fillRect(left, tableTop, right - left, bottom - tableTop);
 
-    // Table markings
     ctx.strokeStyle = "rgba(220,225,190,.18)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(left + 45, top + 45,
-        right - left - 90, bottom - top - 90);
+    ctx.strokeRect(
+        left + 45, tableTop + 45,
+        right - left - 90, bottom - tableTop - 90
+    );
 
-    // Diamonds on the rails
     ctx.fillStyle = "#d7bd88";
 
     for (let i = 1; i <= 3; i++) {
-        let x = left + (right - left) * i / 4;
+        const x = left + (right - left) * i / 4;
         diamond(x, 23);
         diamond(x, H - 23);
     }
 
-    for (let i = 1; i <= 1; i++) {
-        let y = top + (bottom - top) / 2;
-        diamond(23, y);
-        diamond(W - 23, y);
-    }
+    const middleY = tableTop + (bottom - tableTop) / 2;
+    diamond(23, middleY);
+    diamond(W - 23, middleY);
 
-    // Six pockets
-    drawPocket(left, top);
-    drawPocket(W / 2, top);
-    drawPocket(right, top);
+    drawPocket(left, tableTop);
+    drawPocket(W / 2, tableTop);
+    drawPocket(right, tableTop);
     drawPocket(left, bottom);
     drawPocket(W / 2, bottom);
     drawPocket(right, bottom);
 
-    // Subtle inner edge
     ctx.strokeStyle = "rgba(238,207,151,.22)";
     ctx.lineWidth = 3;
-    ctx.strokeRect(left, top, right - left, bottom - top);
+    ctx.strokeRect(left, tableTop, right - left, bottom - tableTop);
 }
 
 function diamond(x, y) {
@@ -415,8 +328,6 @@ function drawBall(ball) {
     const r = ballRadius;
 
     ctx.save();
-
-    // Ball shadow
     ctx.shadowColor = "rgba(0,0,0,.55)";
     ctx.shadowBlur = 9;
     ctx.shadowOffsetY = 5;
@@ -429,12 +340,10 @@ function drawBall(ball) {
     ctx.shadowColor = "transparent";
     ctx.shadowOffsetY = 0;
 
-    // Ball body lighting
     const shine = ctx.createRadialGradient(
         x - r * .4, y - r * .5, 1,
         x, y, r * 1.3
     );
-
     shine.addColorStop(0, "rgba(255,255,255,.95)");
     shine.addColorStop(.17, "rgba(255,255,255,.25)");
     shine.addColorStop(.48, "rgba(255,255,255,0)");
@@ -446,19 +355,16 @@ function drawBall(ball) {
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
 
-    // Stripe on balls 9-15
     if (ball.number >= 9) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(x, y, r - 1, 0, Math.PI * 2);
         ctx.clip();
-
         ctx.fillStyle = "#f9f8ef";
         ctx.fillRect(x - r, y - 5, r * 2, 10);
         ctx.restore();
     }
 
-    // Number circle
     if (ball.number > 0) {
         ctx.beginPath();
         ctx.arc(x, y, 6.7, 0, Math.PI * 2);
@@ -472,55 +378,37 @@ function drawBall(ball) {
         ctx.fillText(ball.number, x, y + .5);
     }
 
-    // Small reflection
     ctx.fillStyle = "rgba(255,255,255,.7)";
     ctx.beginPath();
-    ctx.ellipse(
-        x - 5, y - 7,
-        3.5, 2,
-        -.5, 0, Math.PI * 2
-    );
+    ctx.ellipse(x - 5, y - 7, 3.5, 2, -.5, 0, Math.PI * 2);
     ctx.fill();
-
     ctx.restore();
 }
 
 function drawAim() {
     const cue = balls[0];
-
     if (!cue || !cue.alive || moving) return;
 
     const length = 170;
-
     ctx.save();
 
     ctx.setLineDash([8, 7]);
     ctx.strokeStyle = "rgba(255,255,255,.75)";
     ctx.lineWidth = 2;
-
     ctx.beginPath();
     ctx.moveTo(cue.x, cue.y);
-    ctx.lineTo(
-        cue.x - aimX * length,
-        cue.y - aimY * length
-    );
+    ctx.lineTo(cue.x - aimX * length, cue.y - aimY * length);
     ctx.stroke();
-
     ctx.setLineDash([]);
 
-    // Cue stick
     const stickLength = 145;
     const startX = cue.x - aimX * 28;
     const startY = cue.y - aimY * 28;
-
     const endX = cue.x - aimX * stickLength;
     const endY = cue.y - aimY * stickLength;
 
     ctx.lineCap = "round";
-
-    const stick = ctx.createLinearGradient(
-        startX, startY, endX, endY
-    );
+    const stick = ctx.createLinearGradient(startX, startY, endX, endY);
     stick.addColorStop(0, "#e7d0a4");
     stick.addColorStop(.15, "#9d7045");
     stick.addColorStop(.65, "#58361f");
@@ -528,22 +416,17 @@ function drawAim() {
 
     ctx.strokeStyle = stick;
     ctx.lineWidth = 5;
-
     ctx.beginPath();
     ctx.moveTo(startX, startY);
     ctx.lineTo(endX, endY);
     ctx.stroke();
-
     ctx.restore();
 }
 
 function draw() {
     ctx.clearRect(0, 0, W, H);
-
     drawTable();
-
     balls.forEach(drawBall);
-
     drawAim();
 }
 
@@ -561,10 +444,8 @@ function updatePhysics() {
 
         if (Math.abs(ball.vx) < .035) ball.vx = 0;
         if (Math.abs(ball.vy) < .035) ball.vy = 0;
-
         if (ball.vx || ball.vy) moving = true;
 
-        // Cushion collisions
         if (ball.x - ballRadius < left) {
             ball.x = left + ballRadius;
             ball.vx = Math.abs(ball.vx) * .85;
@@ -575,8 +456,8 @@ function updatePhysics() {
             ball.vx = -Math.abs(ball.vx) * .85;
         }
 
-        if (ball.y - ballRadius < top) {
-            ball.y = top + ballRadius;
+        if (ball.y - ballRadius < tableTop) {
+            ball.y = tableTop + ballRadius;
             ball.vy = Math.abs(ball.vy) * .85;
         }
 
@@ -585,14 +466,9 @@ function updatePhysics() {
             ball.vy = -Math.abs(ball.vy) * .85;
         }
 
-        // Pocket detection
         const pockets = [
-            [left, top],
-            [W / 2, top],
-            [right, top],
-            [left, bottom],
-            [W / 2, bottom],
-            [right, bottom]
+            [left, tableTop], [W / 2, tableTop], [right, tableTop],
+            [left, bottom], [W / 2, bottom], [right, bottom]
         ];
 
         for (const [px, py] of pockets) {
@@ -608,18 +484,15 @@ function updatePhysics() {
                     document.getElementById("status").textContent =
                         "Den vita bollen hamnade i hålet! Starta ett nytt spel.";
                 }
-
                 break;
             }
         }
     }
 
-    // Ball collisions
     for (let i = 0; i < balls.length; i++) {
         for (let j = i + 1; j < balls.length; j++) {
             const a = balls[i];
             const b = balls[j];
-
             if (!a.alive || !b.alive) continue;
 
             const dx = b.x - a.x;
@@ -630,7 +503,6 @@ function updatePhysics() {
             if (distance > 0 && distance < minDistance) {
                 const nx = dx / distance;
                 const ny = dy / distance;
-
                 const overlap = minDistance - distance;
 
                 a.x -= nx * overlap / 2;
@@ -639,12 +511,10 @@ function updatePhysics() {
                 b.y += ny * overlap / 2;
 
                 const relativeVelocity =
-                    (a.vx - b.vx) * nx +
-                    (a.vy - b.vy) * ny;
+                    (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
 
                 if (relativeVelocity > 0) {
                     const impulse = relativeVelocity * .94;
-
                     a.vx -= impulse * nx;
                     a.vy -= impulse * ny;
                     b.vx += impulse * nx;
@@ -663,11 +533,9 @@ function animate() {
 
 function shoot() {
     const cue = balls[0];
-
     if (!cue || !cue.alive || moving) return;
 
     const force = shotPower * .105;
-
     cue.vx = aimX * force;
     cue.vy = aimY * force;
 
@@ -677,7 +545,6 @@ function shoot() {
 
 function updateAim(x, y) {
     const cue = balls[0];
-
     if (!cue || moving) return;
 
     const dx = cue.x - x;
@@ -692,7 +559,6 @@ function updateAim(x, y) {
 
 function pointerPosition(event) {
     const rect = canvas.getBoundingClientRect();
-
     return {
         x: (event.clientX - rect.left) * W / rect.width,
         y: (event.clientY - rect.top) * H / rect.height
@@ -701,31 +567,23 @@ function pointerPosition(event) {
 
 canvas.addEventListener("pointerdown", event => {
     event.preventDefault();
-
     if (moving) return;
 
     const p = pointerPosition(event);
     pointerX = p.x;
     pointerY = p.y;
     aiming = true;
-
     updateAim(p.x, p.y);
 });
 
 canvas.addEventListener("pointermove", event => {
     if (!aiming) return;
-
     const p = pointerPosition(event);
     updateAim(p.x, p.y);
 });
 
-canvas.addEventListener("pointerup", () => {
-    aiming = false;
-});
-
-canvas.addEventListener("pointercancel", () => {
-    aiming = false;
-});
+canvas.addEventListener("pointerup", () => { aiming = false; });
+canvas.addEventListener("pointercancel", () => { aiming = false; });
 
 document.getElementById("shootBtn").addEventListener("click", shoot);
 
@@ -733,6 +591,7 @@ document.getElementById("resetBtn").addEventListener("click", () => {
     createBalls();
     aimX = 1;
     aimY = 0;
+    moving = false;
 
     document.getElementById("status").textContent =
         "Nytt spel! Dra för att sikta och tryck SHOOT.";
@@ -740,14 +599,11 @@ document.getElementById("resetBtn").addEventListener("click", () => {
 
 document.getElementById("power").addEventListener("input", event => {
     shotPower = Number(event.target.value);
-
-    document.getElementById("powerValue").textContent =
-        shotPower + "%";
+    document.getElementById("powerValue").textContent = shotPower + "%";
 });
 
 createBalls();
 animate();
 </script>
-
 </body>
 </html>
