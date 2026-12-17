@@ -7,210 +7,151 @@
 <title>NUMERA POOL</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+*{box-sizing:border-box}
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 28px 14px 40px;
-    color: #f5ead5;
-    font-family: Arial, sans-serif;
+body{
+    margin:0;
+    min-height:100vh;
+    padding:28px 14px 40px;
+    color:#f4ead8;
+    font-family:Arial,sans-serif;
     background:
-        radial-gradient(ellipse at 50% 15%, #263b32 0%, #111c19 48%, #070c0d 100%);
+        radial-gradient(ellipse at 50% 0%,#263b30 0%,#111b17 48%,#070b09 100%);
 }
 
-header {
-    text-align: center;
-    margin-bottom: 25px;
+header{text-align:center;margin-bottom:26px}
+
+.logo{
+    color:#e4c18b;
+    font-size:36px;
+    font-weight:900;
+    letter-spacing:10px;
+    text-shadow:0 3px 20px #000;
 }
 
-.logo {
-    color: #d9b477;
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: 9px;
-    text-shadow: 0 3px 15px rgba(0,0,0,.5);
+.subtitle{
+    color:#a9b5a9;
+    font-size:10px;
+    letter-spacing:5px;
+    margin-top:9px;
 }
 
-.subtitle {
-    color: #9eaa9f;
-    font-size: 10px;
-    letter-spacing: 5px;
-    margin-top: 8px;
-}
+.game{width:min(1200px,100%);margin:auto}
 
-.game {
-    width: min(1200px, 100%);
-    margin: auto;
-}
-
-.table-shell {
-    position: relative;
-    padding: clamp(10px, 2vw, 25px);
-    border-radius: 25px;
-    border: 2px solid #d5b078;
+.table-shell{
+    position:relative;
+    padding:clamp(10px,2vw,24px);
+    border-radius:27px;
+    border:2px solid #d5b078;
     background:
-        repeating-linear-gradient(
-            90deg,
-            rgba(255,255,255,.035) 0px,
-            rgba(0,0,0,.09) 5px,
-            transparent 11px
-        ),
-        linear-gradient(135deg,
-            #f0d09a 0%,
-            #98653a 12%,
-            #402719 32%,
-            #714526 58%,
-            #b17a43 82%,
-            #efd09a 100%);
+        repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.09) 3px 6px,transparent 7px 12px),
+        linear-gradient(135deg,#f0d09a 0%,#98653a 12%,#402719 32%,#714526 58%,#b17a43 82%,#efd09a 100%);
     box-shadow:
-        0 30px 70px rgba(0,0,0,.7),
-        inset 0 3px 5px rgba(255,255,255,.5),
-        inset 0 -7px 12px rgba(0,0,0,.65);
+        0 32px 75px rgba(0,0,0,.75),
+        inset 0 3px 5px rgba(255,255,255,.55),
+        inset 0 -8px 14px rgba(0,0,0,.65);
 }
 
-.table-inner {
-    padding: 13px;
-    border-radius: 14px;
-    background: linear-gradient(145deg, #193326, #06130d);
-    box-shadow:
-        inset 0 5px 18px #000,
-        0 2px 5px rgba(255,255,255,.08);
+.table-inner{
+    padding:13px;
+    border-radius:15px;
+    background:linear-gradient(145deg,#193326,#06130d);
+    box-shadow:inset 0 5px 20px #000,0 2px 5px rgba(255,255,255,.1);
 }
 
-canvas {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1.85 / 1;
-    border-radius: 5px;
-    touch-action: none;
-    cursor: crosshair;
+canvas{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:1.85/1;
+    border-radius:5px;
+    touch-action:none;
+    cursor:crosshair;
 }
 
-.controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 23px;
-    padding: 19px;
-    background: rgba(255,255,255,.045);
-    border: 1px solid rgba(215,173,104,.23);
-    border-radius: 15px;
+.controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-top:23px;
+    padding:20px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(215,173,104,.25);
+    border-radius:15px;
 }
 
-.power-control {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 240px;
+.power-control{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:240px;
 }
 
-.power-control label {
-    color: #ddc9a8;
-    font-size: 12px;
-    letter-spacing: 1px;
+.power-control label{
+    color:#ddc9a8;
+    font-size:12px;
+    letter-spacing:1px;
 }
 
-input[type="range"] {
-    width: 145px;
-    accent-color: #d4aa68;
-    cursor: pointer;
+input[type=range]{
+    width:145px;
+    accent-color:#d4aa68;
+    cursor:pointer;
 }
 
-#powerValue {
-    min-width: 40px;
-    color: #e8c68d;
-    font-weight: bold;
+#powerValue{min-width:40px;color:#e8c68d;font-weight:bold}
+
+button{
+    border:1px solid #c59a5b;
+    border-radius:9px;
+    padding:13px 25px;
+    color:#24180c;
+    font-weight:900;
+    letter-spacing:1px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#f1d49b,#b98542);
+    box-shadow:0 5px 14px rgba(0,0,0,.35);
+    transition:.2s;
 }
 
-button {
-    border: 1px solid #c59a5b;
-    border-radius: 9px;
-    padding: 13px 25px;
-    color: #24180c;
-    font-weight: 900;
-    letter-spacing: 1px;
-    cursor: pointer;
-    background: linear-gradient(135deg, #f1d49b, #b98542);
-    box-shadow: 0 5px 14px rgba(0,0,0,.35);
-    transition: .2s;
+button:hover{filter:brightness(1.13);transform:translateY(-2px)}
+button:active{transform:translateY(1px)}
+
+button.secondary{
+    color:#e8d8bc;
+    background:linear-gradient(135deg,#34483e,#182820);
+    border-color:#65796b;
 }
 
-button:hover {
-    filter: brightness(1.13);
-    transform: translateY(-2px);
+.info{
+    text-align:center;
+    color:#a6b0a7;
+    font-size:12px;
+    margin-top:18px;
+    line-height:1.8;
 }
 
-button:active {
-    transform: translateY(1px);
-}
-
-button.secondary {
-    color: #e8d8bc;
-    background: linear-gradient(135deg, #34483e, #182820);
-    border-color: #65796b;
-}
-
-.info {
-    text-align: center;
-    color: #a6b0a7;
-    font-size: 12px;
-    margin-top: 18px;
-    line-height: 1.8;
-}
-
-@media(max-width: 600px) {
-    body {
-        padding: 16px 7px 25px;
-    }
-
-    .logo {
-        font-size: 27px;
-    }
-
-    .table-shell {
-        padding: 8px;
-        border-radius: 16px;
-    }
-
-    .table-inner {
-        padding: 6px;
-    }
-
-    .controls {
-        gap: 13px;
-        padding: 14px 8px;
-    }
-
-    .power-control {
-        justify-content: center;
-        width: 100%;
-        min-width: 0;
-        flex-wrap: wrap;
-    }
-
-    button {
-        padding: 12px 17px;
-        font-size: 12px;
-    }
+@media(max-width:600px){
+    body{padding:16px 7px 25px}
+    .logo{font-size:27px}
+    .table-shell{padding:8px;border-radius:16px}
+    .table-inner{padding:6px}
+    .controls{gap:13px;padding:14px 8px}
+    .power-control{justify-content:center;width:100%;min-width:0;flex-wrap:wrap}
+    button{padding:12px 17px;font-size:12px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
     <div class="logo">NUMERA</div>
     <div class="subtitle">PREMIUM POOL EXPERIENCE</div>
 </header>
 
 <main class="game">
-
     <div class="table-shell">
         <div class="table-inner">
             <canvas id="poolCanvas" width="1200" height="650"></canvas>
@@ -223,7 +164,6 @@ button.secondary {
             <input id="power" type="range" min="1" max="100" value="55">
             <span id="powerValue">55%</span>
         </div>
-
         <button id="shootBtn">SHOOT</button>
         <button id="resetBtn" class="secondary">NEW GAME</button>
     </div>
@@ -232,634 +172,518 @@ button.secondary {
         Dra med musen eller fingret för att sikta. Justera kraften och skjut.
         <br>NUMERA POOL
     </div>
-
 </main>
 
 <script>
 "use strict";
 
-const canvas = document.getElementById("poolCanvas");
-const ctx = canvas.getContext("2d");
+const canvas=document.getElementById("poolCanvas");
+const ctx=canvas.getContext("2d");
 
-const W = canvas.width;
-const H = canvas.height;
+const W=canvas.width,H=canvas.height;
+const R=13;
+const left=48,right=W-48,tableTop=48,bottom=H-48;
 
-const R = 13;
-const left = 48;
-const right = W - 48;
-const tableTop = 48;
-const bottom = H - 48;
+const FRICTION=.991;
+const CUSHION_BOUNCE=.88;
+const BALL_BOUNCE=.96;
 
-const FRICTION = 0.991;
-const CUSHION_BOUNCE = 0.88;
-const BALL_BOUNCE = 0.96;
+let balls=[];
+let aimX=1,aimY=0;
+let aiming=false,moving=false;
+let shotPower=55,lastTime=0;
 
-let balls = [];
-let aimX = 1;
-let aimY = 0;
-let aiming = false;
-let moving = false;
-let shotPower = 55;
-let lastTime = 0;
-
-const colors = {
-    1: "#f6d43b",
-    2: "#2865c8",
-    3: "#d93636",
-    4: "#7943a8",
-    5: "#ed8b25",
-    6: "#258c68",
-    7: "#80252d",
-    8: "#171717",
-    9: "#f6d43b",
-    10: "#2865c8",
-    11: "#d93636",
-    12: "#7943a8",
-    13: "#ed8b25",
-    14: "#258c68",
-    15: "#80252d"
+const colors={
+    1:"#f5d21b",2:"#1764bd",3:"#d9272e",
+    4:"#7135a2",5:"#ed831b",6:"#16865a",
+    7:"#79202b",8:"#111111",9:"#f5d21b",
+    10:"#1764bd",11:"#d9272e",12:"#7135a2",
+    13:"#ed831b",14:"#16865a",15:"#79202b"
 };
 
-const pockets = [
-    [left, tableTop],
-    [W / 2, tableTop],
-    [right, tableTop],
-    [left, bottom],
-    [W / 2, bottom],
-    [right, bottom]
+const pockets=[
+    [left,tableTop],[W/2,tableTop],[right,tableTop],
+    [left,bottom],[W/2,bottom],[right,bottom]
 ];
 
-function createBalls() {
-    balls = [];
+function setStatus(message){
+    document.getElementById("status").textContent=message;
+}
+
+function createBalls(){
+    balls=[];
 
     balls.push({
-        x: W * .28,
-        y: H / 2,
-        vx: 0,
-        vy: 0,
-        number: 0,
-        color: "#f8f7ef",
-        alive: true
+        x:W*.28,y:H/2,vx:0,vy:0,
+        number:0,color:"#fffdf4",alive:true
     });
 
-    const startX = W * .72;
-    const startY = H / 2;
-    const spacing = R * 2.04;
+    const startX=W*.72,startY=H/2;
+    const spacing=R*2.04;
 
-    // Triangular rack with the 8-ball in the center.
-    const rack = [
+    const rack=[
         [1],
-        [9, 2],
-        [3, 8, 10],
-        [11, 4, 12, 5],
-        [13, 6, 14, 7, 15]
+        [9,2],
+        [3,8,10],
+        [11,4,12,5],
+        [13,6,14,7,15]
     ];
 
-    for (let col = 0; col < 5; col++) {
-        for (let row = 0; row <= col; row++) {
-            const number = rack[col][row];
-
+    for(let col=0;col<5;col++){
+        for(let row=0;row<=col;row++){
+            const number=rack[col][row];
             balls.push({
-                x: startX + col * spacing * .87,
-                y: startY + (row - col / 2) * spacing,
-                vx: 0,
-                vy: 0,
-                number,
-                color: colors[number],
-                alive: true
+                x:startX+col*spacing*.87,
+                y:startY+(row-col/2)*spacing,
+                vx:0,vy:0,number,
+                color:colors[number],alive:true
             });
         }
     }
 
-    moving = false;
-    aiming = false;
-    aimX = 1;
-    aimY = 0;
-
+    moving=false;
+    aiming=false;
+    aimX=1;
+    aimY=0;
     setStatus("Nytt spel! Dra för att sikta och tryck SHOOT.");
 }
 
-function drawWood() {
-    const wood = ctx.createLinearGradient(0, 0, W, H);
+function drawWood(){
+    const wood=ctx.createLinearGradient(0,0,W,H);
+    wood.addColorStop(0,"#e8c995");
+    wood.addColorStop(.12,"#98653a");
+    wood.addColorStop(.3,"#422719");
+    wood.addColorStop(.52,"#704326");
+    wood.addColorStop(.78,"#ad7844");
+    wood.addColorStop(1,"#e8c58e");
 
-    wood.addColorStop(0, "#e6c38b");
-    wood.addColorStop(.14, "#936034");
-    wood.addColorStop(.34, "#452719");
-    wood.addColorStop(.55, "#704426");
-    wood.addColorStop(.78, "#ad7844");
-    wood.addColorStop(1, "#e4c18a");
+    ctx.fillStyle=wood;
+    ctx.fillRect(0,0,W,H);
 
-    ctx.fillStyle = wood;
-    ctx.fillRect(0, 0, W, H);
-
-    for (let i = 0; i < 90; i++) {
-        const y = i * 8;
-
-        ctx.strokeStyle = i % 2
-            ? "rgba(255,225,175,.075)"
-            : "rgba(25,10,3,.12)";
-
-        ctx.lineWidth = 2;
+    // Natural wood grain
+    for(let i=0;i<100;i++){
+        const y=i*7;
+        ctx.strokeStyle=i%2
+            ?"rgba(255,225,175,.07)"
+            :"rgba(25,10,3,.13)";
+        ctx.lineWidth=2;
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.bezierCurveTo(
-            W * .3, y - 5,
-            W * .7, y + 7,
-            W, y
-        );
+        ctx.moveTo(0,y);
+        ctx.bezierCurveTo(W*.3,y-5,W*.7,y+7,W,y);
         ctx.stroke();
     }
+
+    // Polished highlights
+    const shine=ctx.createLinearGradient(0,0,0,35);
+    shine.addColorStop(0,"rgba(255,255,255,.2)");
+    shine.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=shine;
+    ctx.fillRect(0,0,W,35);
 }
 
-function diamond(x, y) {
+function diamond(x,y){
     ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(Math.PI / 4);
-
-    ctx.fillStyle = "#e7d2a7";
-    ctx.fillRect(-3, -3, 6, 6);
-
+    ctx.translate(x,y);
+    ctx.rotate(Math.PI/4);
+    ctx.fillStyle="#ead7b0";
+    ctx.fillRect(-3,-3,6,6);
     ctx.restore();
 }
 
-function drawPocket(x, y) {
+function drawPocket(x,y){
     ctx.save();
+    ctx.shadowColor="#000";
+    ctx.shadowBlur=15;
 
-    ctx.shadowColor = "rgba(0,0,0,.9)";
-    ctx.shadowBlur = 12;
+    const g=ctx.createRadialGradient(x-7,y-7,1,x,y,34);
+    g.addColorStop(0,"#000");
+    g.addColorStop(.65,"#020302");
+    g.addColorStop(.86,"#17130e");
+    g.addColorStop(1,"#765637");
 
-    const gradient = ctx.createRadialGradient(
-        x - 5, y - 5, 2,
-        x, y, 34
-    );
-
-    gradient.addColorStop(0, "#000");
-    gradient.addColorStop(.7, "#030403");
-    gradient.addColorStop(.88, "#17130e");
-    gradient.addColorStop(1, "#705438");
-
-    ctx.fillStyle = gradient;
+    ctx.fillStyle=g;
     ctx.beginPath();
-    ctx.arc(x, y, 31, 0, Math.PI * 2);
+    ctx.arc(x,y,31,0,Math.PI*2);
     ctx.fill();
 
     ctx.restore();
 }
 
-function drawTable() {
+function drawTable(){
     drawWood();
 
-    // Dark cushion area.
-    const cushion = ctx.createLinearGradient(0, 20, 0, H - 20);
-    cushion.addColorStop(0, "#214c36");
-    cushion.addColorStop(.5, "#102e20");
-    cushion.addColorStop(1, "#071b12");
+    // Cushion
+    const cushion=ctx.createLinearGradient(0,15,0,H-15);
+    cushion.addColorStop(0,"#28553d");
+    cushion.addColorStop(.5,"#102d20");
+    cushion.addColorStop(1,"#07190f");
+    ctx.fillStyle=cushion;
+    ctx.fillRect(20,20,W-40,H-40);
 
-    ctx.fillStyle = cushion;
-    ctx.fillRect(20, 20, W - 40, H - 40);
+    // Felt surface
+    const felt=ctx.createLinearGradient(0,tableTop,0,bottom);
+    felt.addColorStop(0,"#08764a");
+    felt.addColorStop(.45,"#076b43");
+    felt.addColorStop(1,"#045032");
 
-    // Realistic green cloth.
-    const felt = ctx.createLinearGradient(0, tableTop, 0, bottom);
-    felt.addColorStop(0, "#08794d");
-    felt.addColorStop(.45, "#087047");
-    felt.addColorStop(1, "#045333");
+    ctx.fillStyle=felt;
+    ctx.fillRect(left,tableTop,right-left,bottom-tableTop);
 
-    ctx.fillStyle = felt;
-    ctx.fillRect(left, tableTop, right - left, bottom - tableTop);
-
-    // Soft lighting across the felt.
-    const light = ctx.createRadialGradient(
-        W * .42, H * .34, 20,
-        W * .45, H * .45, W * .78
+    // Soft overhead light
+    const light=ctx.createRadialGradient(
+        W*.4,H*.28,20,W*.45,H*.45,W*.78
     );
+    light.addColorStop(0,"rgba(190,235,195,.13)");
+    light.addColorStop(.5,"rgba(55,130,80,.025)");
+    light.addColorStop(1,"rgba(0,0,0,.3)");
 
-    light.addColorStop(0, "rgba(150,220,170,.10)");
-    light.addColorStop(.55, "rgba(40,120,75,.02)");
-    light.addColorStop(1, "rgba(0,0,0,.22)");
+    ctx.fillStyle=light;
+    ctx.fillRect(left,tableTop,right-left,bottom-tableTop);
 
-    ctx.fillStyle = light;
-    ctx.fillRect(left, tableTop, right - left, bottom - tableTop);
-
-    // Subtle cloth texture.
+    // Felt texture
     ctx.save();
-    ctx.globalAlpha = .035;
-    ctx.strokeStyle = "#d4f0dc";
-    ctx.lineWidth = 1;
+    ctx.globalAlpha=.045;
+    ctx.strokeStyle="#d9f3df";
+    ctx.lineWidth=1;
 
-    for (let y = tableTop + 3; y < bottom; y += 5) {
+    for(let y=tableTop+2;y<bottom;y+=4){
         ctx.beginPath();
-        ctx.moveTo(left, y);
-        ctx.lineTo(right, y);
+        ctx.moveTo(left,y);
+        ctx.lineTo(right,y);
         ctx.stroke();
     }
-
     ctx.restore();
 
-    // Table markings.
-    ctx.strokeStyle = "rgba(225,230,205,.18)";
-    ctx.lineWidth = 2;
-
+    // Table markings
+    ctx.strokeStyle="rgba(225,230,205,.17)";
+    ctx.lineWidth=2;
     ctx.strokeRect(
-        left + 45,
-        tableTop + 45,
-        right - left - 90,
-        bottom - tableTop - 90
+        left+45,tableTop+45,
+        right-left-90,bottom-tableTop-90
     );
 
-    // Cushion diamonds.
-    for (let i = 1; i <= 3; i++) {
-        const x = left + (right - left) * i / 4;
-        diamond(x, 23);
-        diamond(x, H - 23);
+    for(let i=1;i<=3;i++){
+        const x=left+(right-left)*i/4;
+        diamond(x,23);
+        diamond(x,H-23);
     }
 
-    diamond(23, H / 2);
-    diamond(W - 23, H / 2);
+    diamond(23,H/2);
+    diamond(W-23,H/2);
 
-    // Six pockets.
-    pockets.forEach(p => drawPocket(p[0], p[1]));
+    pockets.forEach(p=>drawPocket(p[0],p[1]));
 
-    ctx.strokeStyle = "rgba(235,205,155,.25)";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(left, tableTop, right - left, bottom - tableTop);
+    ctx.strokeStyle="rgba(235,205,155,.3)";
+    ctx.lineWidth=3;
+    ctx.strokeRect(left,tableTop,right-left,bottom-tableTop);
 }
 
-function drawBall(ball) {
-    if (!ball.alive) return;
+function drawBall(ball){
+    if(!ball.alive)return;
 
-    const x = ball.x;
-    const y = ball.y;
-    const r = R;
+    const x=ball.x,y=ball.y,r=R;
 
     ctx.save();
 
-    // Ball shadow.
-    ctx.shadowColor = "rgba(0,0,0,.65)";
-    ctx.shadowBlur = 9;
-    ctx.shadowOffsetX = 2;
-    ctx.shadowOffsetY = 5;
+    // Ball shadow
+    ctx.shadowColor="rgba(0,0,0,.65)";
+    ctx.shadowBlur=9;
+    ctx.shadowOffsetX=2;
+    ctx.shadowOffsetY=5;
 
-    ctx.fillStyle = ball.color;
+    ctx.fillStyle=ball.color;
     ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.arc(x,y,r,0,Math.PI*2);
     ctx.fill();
 
-    ctx.shadowColor = "transparent";
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
+    ctx.shadowColor="transparent";
+    ctx.shadowOffsetX=0;
+    ctx.shadowOffsetY=0;
 
-    // Stripe on balls 9-15.
-    if (ball.number >= 9) {
+    // Stripe on balls 9-15
+    if(ball.number>=9){
         ctx.save();
         ctx.beginPath();
-        ctx.arc(x, y, r - .5, 0, Math.PI * 2);
+        ctx.arc(x,y,r-.3,0,Math.PI*2);
         ctx.clip();
 
-        ctx.fillStyle = "#fffdf3";
-        ctx.fillRect(x - r, y - 5, r * 2, 10);
-
+        ctx.fillStyle="#fffdf5";
+        ctx.fillRect(x-r,y-5,r*2,10);
         ctx.restore();
     }
 
-    // Number circle.
-    if (ball.number > 0) {
+    // Number badge
+    if(ball.number>0){
         ctx.beginPath();
-        ctx.arc(x, y, 6.7, 0, Math.PI * 2);
-        ctx.fillStyle = "#fffdf4";
+        ctx.arc(x,y,6.8,0,Math.PI*2);
+        ctx.fillStyle="#fffdf4";
         ctx.fill();
 
-        ctx.fillStyle = "#111";
-        ctx.font = "bold 8px Arial";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(ball.number, x, y + .5);
+        ctx.fillStyle="#101010";
+        ctx.font="bold 8px Arial";
+        ctx.textAlign="center";
+        ctx.textBaseline="middle";
+        ctx.fillText(ball.number,x,y+.5);
     }
 
-    // Natural glossy reflection.
-    const shine = ctx.createRadialGradient(
-        x - r * .42,
-        y - r * .5,
-        1,
-        x,
-        y,
-        r * 1.35
+    // Glossy spherical shading
+    const shine=ctx.createRadialGradient(
+        x-r*.42,y-r*.5,1,x,y,r*1.35
     );
+    shine.addColorStop(0,"rgba(255,255,255,.95)");
+    shine.addColorStop(.16,"rgba(255,255,255,.25)");
+    shine.addColorStop(.42,"rgba(255,255,255,0)");
+    shine.addColorStop(.78,"rgba(0,0,0,.08)");
+    shine.addColorStop(1,"rgba(0,0,0,.48)");
 
-    shine.addColorStop(0, "rgba(255,255,255,.95)");
-    shine.addColorStop(.16, "rgba(255,255,255,.28)");
-    shine.addColorStop(.42, "rgba(255,255,255,0)");
-    shine.addColorStop(.78, "rgba(0,0,0,.08)");
-    shine.addColorStop(1, "rgba(0,0,0,.48)");
-
-    ctx.fillStyle = shine;
+    ctx.fillStyle=shine;
     ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.arc(x,y,r,0,Math.PI*2);
     ctx.fill();
 
-    // Small bright reflection.
-    ctx.fillStyle = "rgba(255,255,255,.72)";
+    // Small reflected highlight
+    ctx.fillStyle="rgba(255,255,255,.75)";
     ctx.beginPath();
-    ctx.ellipse(
-        x - 5,
-        y - 7,
-        3.5,
-        2,
-        -.5,
-        0,
-        Math.PI * 2
-    );
+    ctx.ellipse(x-5,y-7,3.5,2,-.5,0,Math.PI*2);
     ctx.fill();
 
     ctx.restore();
 }
 
-function drawAim() {
-    const cue = balls[0];
-
-    if (!cue || !cue.alive || moving) return;
+function drawAim(){
+    const cue=balls[0];
+    if(!cue||!cue.alive||moving)return;
 
     ctx.save();
 
-    // Aiming guide.
-    ctx.setLineDash([8, 7]);
-    ctx.strokeStyle = "rgba(255,255,255,.72)";
-    ctx.lineWidth = 2;
-
+    // Aiming guide
+    ctx.setLineDash([8,7]);
+    ctx.strokeStyle="rgba(255,255,255,.75)";
+    ctx.lineWidth=2;
     ctx.beginPath();
-    ctx.moveTo(cue.x, cue.y);
-    ctx.lineTo(
-        cue.x - aimX * 190,
-        cue.y - aimY * 190
-    );
+    ctx.moveTo(cue.x,cue.y);
+    ctx.lineTo(cue.x-aimX*190,cue.y-aimY*190);
     ctx.stroke();
-
     ctx.setLineDash([]);
 
-    // Cue stick.
-    const stickLength = 155;
-    const startX = cue.x - aimX * 28;
-    const startY = cue.y - aimY * 28;
-    const endX = cue.x - aimX * stickLength;
-    const endY = cue.y - aimY * stickLength;
+    // Cue stick
+    const startX=cue.x-aimX*28;
+    const startY=cue.y-aimY*28;
+    const endX=cue.x-aimX*155;
+    const endY=cue.y-aimY*155;
 
-    const stick = ctx.createLinearGradient(
-        startX, startY, endX, endY
-    );
+    const stick=ctx.createLinearGradient(startX,startY,endX,endY);
+    stick.addColorStop(0,"#f2dfbd");
+    stick.addColorStop(.12,"#c49b67");
+    stick.addColorStop(.55,"#6a4226");
+    stick.addColorStop(.9,"#3c2518");
+    stick.addColorStop(1,"#d4b68a");
 
-    stick.addColorStop(0, "#f2dfbd");
-    stick.addColorStop(.12, "#c49b67");
-    stick.addColorStop(.55, "#6a4226");
-    stick.addColorStop(.9, "#3c2518");
-    stick.addColorStop(1, "#d4b68a");
-
-    ctx.lineCap = "round";
-    ctx.strokeStyle = stick;
-    ctx.lineWidth = 5;
-
+    ctx.lineCap="round";
+    ctx.strokeStyle=stick;
+    ctx.lineWidth=5;
     ctx.beginPath();
-    ctx.moveTo(startX, startY);
-    ctx.lineTo(endX, endY);
+    ctx.moveTo(startX,startY);
+    ctx.lineTo(endX,endY);
     ctx.stroke();
 
-    // Cue tip.
-    ctx.strokeStyle = "#e6e3d8";
-    ctx.lineWidth = 3;
+    // Cue tip
+    ctx.strokeStyle="#e6e3d8";
+    ctx.lineWidth=3;
     ctx.beginPath();
-    ctx.moveTo(
-        cue.x - aimX * 27,
-        cue.y - aimY * 27
-    );
-    ctx.lineTo(
-        cue.x - aimX * 34,
-        cue.y - aimY * 34
-    );
+    ctx.moveTo(cue.x-aimX*27,cue.y-aimY*27);
+    ctx.lineTo(cue.x-aimX*34,cue.y-aimY*34);
     ctx.stroke();
 
     ctx.restore();
 }
 
-function draw() {
-    ctx.clearRect(0, 0, W, H);
-
+function draw(){
+    ctx.clearRect(0,0,W,H);
     drawTable();
     balls.forEach(drawBall);
     drawAim();
 }
 
-function pocketBall(ball) {
-    ball.alive = false;
-    ball.vx = 0;
-    ball.vy = 0;
+function pocketBall(ball){
+    ball.alive=false;
+    ball.vx=0;
+    ball.vy=0;
 
-    if (ball.number === 0) {
+    if(ball.number===0){
         setStatus("Den vita bollen hamnade i hålet! Starta ett nytt spel.");
-    } else {
-        setStatus("Boll " + ball.number + " gick i hålet!");
+    }else{
+        setStatus("Boll "+ball.number+" gick i hålet!");
     }
 }
 
-function resolveBallCollision(a, b) {
-    if (!a.alive || !b.alive) return;
+function resolveBallCollision(a,b){
+    if(!a.alive||!b.alive)return;
 
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const distance = Math.hypot(dx, dy);
-    const minDistance = R * 2;
+    const dx=b.x-a.x,dy=b.y-a.y;
+    const distance=Math.hypot(dx,dy);
+    const minDistance=R*2;
 
-    if (distance === 0 || distance >= minDistance) return;
+    if(distance===0||distance>=minDistance)return;
 
-    const nx = dx / distance;
-    const ny = dy / distance;
-    const overlap = minDistance - distance;
+    const nx=dx/distance,ny=dy/distance;
+    const overlap=minDistance-distance;
 
-    // Separate overlapping balls.
-    a.x -= nx * overlap * .5;
-    a.y -= ny * overlap * .5;
-    b.x += nx * overlap * .5;
-    b.y += ny * overlap * .5;
+    a.x-=nx*overlap*.5;
+    a.y-=ny*overlap*.5;
+    b.x+=nx*overlap*.5;
+    b.y+=ny*overlap*.5;
 
-    const relativeVelocity =
-        (a.vx - b.vx) * nx +
-        (a.vy - b.vy) * ny;
+    const relative=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
 
-    if (relativeVelocity > 0) {
-        const impulse = relativeVelocity * BALL_BOUNCE;
-
-        a.vx -= impulse * nx;
-        a.vy -= impulse * ny;
-        b.vx += impulse * nx;
-        b.vy += impulse * ny;
+    if(relative>0){
+        const impulse=relative*BALL_BOUNCE;
+        a.vx-=impulse*nx;
+        a.vy-=impulse*ny;
+        b.vx+=impulse*nx;
+        b.vy+=impulse*ny;
     }
 }
 
-function updatePhysics(delta) {
-    moving = false;
+function updatePhysics(delta){
+    moving=false;
 
-    const frameScale = Math.min(delta / 16.67, 2);
-    const friction = Math.pow(FRICTION, frameScale);
+    const scale=Math.min(delta/16.67,2);
+    const friction=Math.pow(FRICTION,scale);
 
-    for (const ball of balls) {
-        if (!ball.alive) continue;
+    for(const ball of balls){
+        if(!ball.alive)continue;
 
-        ball.x += ball.vx * frameScale;
-        ball.y += ball.vy * frameScale;
+        ball.x+=ball.vx*scale;
+        ball.y+=ball.vy*scale;
 
-        ball.vx *= friction;
-        ball.vy *= friction;
+        ball.vx*=friction;
+        ball.vy*=friction;
 
-        if (Math.abs(ball.vx) < .025) ball.vx = 0;
-        if (Math.abs(ball.vy) < .025) ball.vy = 0;
+        if(Math.abs(ball.vx)<.025)ball.vx=0;
+        if(Math.abs(ball.vy)<.025)ball.vy=0;
 
-        if (ball.vx !== 0 || ball.vy !== 0) {
-            moving = true;
-        }
+        if(ball.vx!==0||ball.vy!==0)moving=true;
 
-        // Check pockets before cushion collision.
-        let pocketed = false;
+        let pocketed=false;
 
-        for (const [px, py] of pockets) {
-            if (Math.hypot(ball.x - px, ball.y - py) < 27) {
+        for(const [px,py] of pockets){
+            if(Math.hypot(ball.x-px,ball.y-py)<27){
                 pocketBall(ball);
-                pocketed = true;
+                pocketed=true;
                 break;
             }
         }
 
-        if (pocketed) continue;
+        if(pocketed)continue;
 
-        // Cushion collision.
-        if (ball.x - R < left) {
-            ball.x = left + R;
-            ball.vx = Math.abs(ball.vx) * CUSHION_BOUNCE;
+        // Cushion collisions
+        if(ball.x-R<left){
+            ball.x=left+R;
+            ball.vx=Math.abs(ball.vx)*CUSHION_BOUNCE;
         }
 
-        if (ball.x + R > right) {
-            ball.x = right - R;
-            ball.vx = -Math.abs(ball.vx) * CUSHION_BOUNCE;
+        if(ball.x+R>right){
+            ball.x=right-R;
+            ball.vx=-Math.abs(ball.vx)*CUSHION_BOUNCE;
         }
 
-        if (ball.y - R < tableTop) {
-            ball.y = tableTop + R;
-            ball.vy = Math.abs(ball.vy) * CUSHION_BOUNCE;
+        if(ball.y-R<tableTop){
+            ball.y=tableTop+R;
+            ball.vy=Math.abs(ball.vy)*CUSHION_BOUNCE;
         }
 
-        if (ball.y + R > bottom) {
-            ball.y = bottom - R;
-            ball.vy = -Math.abs(ball.vy) * CUSHION_BOUNCE;
-        }
-    }
-
-    // Ball-to-ball collisions.
-    for (let i = 0; i < balls.length; i++) {
-        for (let j = i + 1; j < balls.length; j++) {
-            resolveBallCollision(balls[i], balls[j]);
+        if(ball.y+R>bottom){
+            ball.y=bottom-R;
+            ball.vy=-Math.abs(ball.vy)*CUSHION_BOUNCE;
         }
     }
 
-    // Keep animation active while balls are moving.
-    if (balls.some(b => b.alive && (b.vx !== 0 || b.vy !== 0))) {
-        moving = true;
+    for(let i=0;i<balls.length;i++){
+        for(let j=i+1;j<balls.length;j++){
+            resolveBallCollision(balls[i],balls[j]);
+        }
+    }
+
+    if(balls.some(b=>b.alive&&(b.vx!==0||b.vy!==0))){
+        moving=true;
     }
 }
 
-function animate(time) {
-    const delta = lastTime ? time - lastTime : 16.67;
-    lastTime = time;
-
+function animate(time){
+    const delta=lastTime?time-lastTime:16.67;
+    lastTime=time;
     updatePhysics(delta);
     draw();
-
     requestAnimationFrame(animate);
 }
 
-function shoot() {
-    const cue = balls[0];
+function shoot(){
+    const cue=balls[0];
+    if(!cue||!cue.alive||moving)return;
 
-    if (!cue || !cue.alive || moving) return;
+    const force=shotPower*.12;
+    cue.vx=aimX*force;
+    cue.vy=aimY*force;
 
-    const force = shotPower * .12;
-
-    cue.vx = aimX * force;
-    cue.vy = aimY * force;
-
-    moving = true;
-    aiming = false;
-
+    moving=true;
+    aiming=false;
     setStatus("Skottet är iväg! Vänta tills bollarna har stannat.");
 }
 
-function updateAim(x, y) {
-    const cue = balls[0];
+function updateAim(x,y){
+    const cue=balls[0];
+    if(!cue||!cue.alive||moving)return;
 
-    if (!cue || !cue.alive || moving) return;
+    const dx=cue.x-x,dy=cue.y-y;
+    const distance=Math.hypot(dx,dy);
 
-    const dx = cue.x - x;
-    const dy = cue.y - y;
-    const distance = Math.hypot(dx, dy);
-
-    if (distance > 0) {
-        aimX = dx / distance;
-        aimY = dy / distance;
+    if(distance>0){
+        aimX=dx/distance;
+        aimY=dy/distance;
     }
 }
 
-function pointerPosition(event) {
-    const rect = canvas.getBoundingClientRect();
-
-    return {
-        x: (event.clientX - rect.left) * W / rect.width,
-        y: (event.clientY - rect.top) * H / rect.height
+function pointerPosition(event){
+    const rect=canvas.getBoundingClientRect();
+    return{
+        x:(event.clientX-rect.left)*W/rect.width,
+        y:(event.clientY-rect.top)*H/rect.height
     };
 }
 
-canvas.addEventListener("pointerdown", event => {
+canvas.addEventListener("pointerdown",event=>{
     event.preventDefault();
+    if(moving)return;
 
-    if (moving) return;
+    const p=pointerPosition(event);
+    aiming=true;
+    updateAim(p.x,p.y);
 
-    const p = pointerPosition(event);
-    aiming = true;
-
-    updateAim(p.x, p.y);
-
-    if (canvas.setPointerCapture) {
+    if(canvas.setPointerCapture){
         canvas.setPointerCapture(event.pointerId);
     }
 });
 
-canvas.addEventListener("pointermove", event => {
-    if (!aiming) return;
-
-    const p = pointerPosition(event);
-    updateAim(p.x, p.y);
+canvas.addEventListener("pointermove",event=>{
+    if(!aiming)return;
+    const p=pointerPosition(event);
+    updateAim(p.x,p.y);
 });
 
-canvas.addEventListener("pointerup", () => {
-    aiming = false;
+canvas.addEventListener("pointerup",()=>aiming=false);
+canvas.addEventListener("pointercancel",()=>aiming=false);
+
+document.getElementById("shootBtn").addEventListener("click",shoot);
+document.getElementById("resetBtn").addEventListener("click",createBalls);
+
+document.getElementById("power").addEventListener("input",event=>{
+    shotPower=Number(event.target.value);
+    document.getElementById("powerValue").textContent=shotPower+"%";
 });
-
-canvas.addEventListener("pointercancel", () => {
-    aiming = false;
-});
-
-document.getElementById("shootBtn").addEventListener("click", shoot);
-
-document.getElementById("resetBtn").addEventListener("click", createBalls);
-
-document.getElementById("power").addEventListener("input", event => {
-    shotPower = Number(event.target.value);
-
-    document.getElementById("powerValue").textContent =
-        shotPower + "%";
-});
-
-function setStatus(message) {
-    document.getElementById("status").textContent = message;
-}
 
 createBalls();
 requestAnimationFrame(animate);
-
 </script>
 </body>
 </html>
