@@ -4,7 +4,6 @@ import random
 
 app = Flask(__name__)
 
-
 def get_random_numbers(min_num, max_num, amount, unique):
     if unique:
         return random.sample(range(min_num, max_num + 1), amount)
@@ -34,9 +33,7 @@ def home():
             elif unique and amount > (max_num - min_num + 1):
                 error = "There are not enough numbers in this range for unique results."
             else:
-                numbers = get_random_numbers(
-                    min_num, max_num, amount, unique
-                )
+                numbers = get_random_numbers(min_num, max_num, amount, unique)
 
         except (ValueError, TypeError):
             error = "Please enter valid whole numbers."
@@ -52,7 +49,7 @@ def home():
     )
 
 
-# NUMERA POOL - Billiard game
+# Biljardspel
 @app.route("/pool")
 def pool():
     return render_template("pool.html")
