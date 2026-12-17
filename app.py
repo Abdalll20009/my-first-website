@@ -61,5 +61,11 @@ def pool():
     return render_template("pool.html")
 
 
+# NUMERA PAY
+@app.route("/pay")
+def pay():
+    return render_template("pay.html")
+
+
 if __name__ == "__main__":
     app.run(debug=True)
