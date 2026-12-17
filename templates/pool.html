@@ -4,686 +4,625 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NUMERA POOL</title>
+<title>NUMERA POOL 3D</title>
 
 <style>
 *{box-sizing:border-box}
-
 body{
-    margin:0;
-    min-height:100vh;
-    padding:28px 14px 40px;
-    color:#f4ead8;
-    font-family:Arial,sans-serif;
-    background:
-        radial-gradient(ellipse at 50% 0%,#263b30 0%,#111b17 48%,#070b09 100%);
+  margin:0;background:#080e0c;color:#f5eee1;
+  font-family:Arial,sans-serif;overflow-x:hidden;
 }
-
-header{text-align:center;margin-bottom:26px}
-
-.logo{
-    color:#e4c18b;
-    font-size:36px;
-    font-weight:900;
-    letter-spacing:10px;
-    text-shadow:0 3px 20px #000;
+header{
+  padding:17px 24px;background:#101a15;
+  border-bottom:1px solid #354437;
+  display:flex;justify-content:space-between;align-items:center;
 }
-
-.subtitle{
-    color:#a9b5a9;
-    font-size:10px;
-    letter-spacing:5px;
-    margin-top:9px;
+.logo{font-size:24px;font-weight:900;letter-spacing:4px;color:#dfbd82}
+.logo span{color:white;font-weight:400}
+.status{font-size:12px;color:#aab8ad}
+main{width:min(1200px,96%);margin:auto;padding:22px 0}
+h1{text-align:center;font-size:30px;margin:5px 0}
+.subtitle{text-align:center;color:#a4b3a8;font-size:13px;margin:8px 0 20px}
+#game{
+  width:100%;height:min(68vh,650px);min-height:330px;
+  position:relative;overflow:hidden;border-radius:17px;
+  border:2px solid #a87b48;
+  background:radial-gradient(ellipse,#24382d,#080d0a 75%);
+  box-shadow:0 25px 65px #000b;
 }
-
-.game{width:min(1200px,100%);margin:auto}
-
-.table-shell{
-    position:relative;
-    padding:clamp(10px,2vw,24px);
-    border-radius:27px;
-    border:2px solid #d5b078;
-    background:
-        repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.09) 3px 6px,transparent 7px 12px),
-        linear-gradient(135deg,#f0d09a 0%,#98653a 12%,#402719 32%,#714526 58%,#b17a43 82%,#efd09a 100%);
-    box-shadow:
-        0 32px 75px rgba(0,0,0,.75),
-        inset 0 3px 5px rgba(255,255,255,.55),
-        inset 0 -8px 14px rgba(0,0,0,.65);
-}
-
-.table-inner{
-    padding:13px;
-    border-radius:15px;
-    background:linear-gradient(145deg,#193326,#06130d);
-    box-shadow:inset 0 5px 20px #000,0 2px 5px rgba(255,255,255,.1);
-}
-
-canvas{
-    display:block;
-    width:100%;
-    height:auto;
-    aspect-ratio:1.85/1;
-    border-radius:5px;
-    touch-action:none;
-    cursor:crosshair;
-}
-
+canvas{display:block;width:100%;height:100%;touch-action:none}
 .controls{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:16px;
-    margin-top:23px;
-    padding:20px;
-    background:rgba(255,255,255,.045);
-    border:1px solid rgba(215,173,104,.25);
-    border-radius:15px;
+  display:flex;align-items:center;justify-content:center;
+  gap:15px;flex-wrap:wrap;margin-top:18px;padding:17px;
+  background:#121d17;border:1px solid #304136;border-radius:14px;
 }
-
-.power-control{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    min-width:240px;
-}
-
-.power-control label{
-    color:#ddc9a8;
-    font-size:12px;
-    letter-spacing:1px;
-}
-
-input[type=range]{
-    width:145px;
-    accent-color:#d4aa68;
-    cursor:pointer;
-}
-
-#powerValue{min-width:40px;color:#e8c68d;font-weight:bold}
-
+.power{display:flex;align-items:center;gap:10px;min-width:220px;flex:1}
+.power label{font-size:12px;color:#d9c8a9}
+input[type=range]{width:100%;accent-color:#d6ad66}
 button{
-    border:1px solid #c59a5b;
-    border-radius:9px;
-    padding:13px 25px;
-    color:#24180c;
-    font-weight:900;
-    letter-spacing:1px;
-    cursor:pointer;
-    background:linear-gradient(135deg,#f1d49b,#b98542);
-    box-shadow:0 5px 14px rgba(0,0,0,.35);
-    transition:.2s;
+  padding:13px 24px;border:0;border-radius:8px;
+  font-weight:bold;cursor:pointer;background:#d6ad66;color:#19130b;
 }
-
-button:hover{filter:brightness(1.13);transform:translateY(-2px)}
-button:active{transform:translateY(1px)}
-
-button.secondary{
-    color:#e8d8bc;
-    background:linear-gradient(135deg,#34483e,#182820);
-    border-color:#65796b;
-}
-
-.info{
-    text-align:center;
-    color:#a6b0a7;
-    font-size:12px;
-    margin-top:18px;
-    line-height:1.8;
-}
-
+button.secondary{background:#304237;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.help{text-align:center;color:#9aa99e;font-size:12px;line-height:1.7}
+#message{color:#e2c48f;font-weight:bold}
 @media(max-width:600px){
-    body{padding:16px 7px 25px}
-    .logo{font-size:27px}
-    .table-shell{padding:8px;border-radius:16px}
-    .table-inner{padding:6px}
-    .controls{gap:13px;padding:14px 8px}
-    .power-control{justify-content:center;width:100%;min-width:0;flex-wrap:wrap}
-    button{padding:12px 17px;font-size:12px}
+  header{padding:13px}
+  .logo{font-size:19px}
+  .status{font-size:10px}
+  main{width:97%;padding-top:13px}
+  #game{height:55vh;min-height:300px}
+  .controls{padding:12px;gap:10px}
+  .power{flex-basis:100%}
+  button{flex:1;padding:13px 10px}
 }
 </style>
 </head>
 
 <body>
 <header>
-    <div class="logo">NUMERA</div>
-    <div class="subtitle">PREMIUM POOL EXPERIENCE</div>
+  <div class="logo">NUMERA <span>3D</span></div>
+  <div class="status">PREMIUM POOL EXPERIENCE</div>
 </header>
 
-<main class="game">
-    <div class="table-shell">
-        <div class="table-inner">
-            <canvas id="poolCanvas" width="1200" height="650"></canvas>
-        </div>
-    </div>
+<main>
+  <h1>NUMERA POOL 3D</h1>
+  <p class="subtitle">A new dimension of billiards</p>
 
-    <div class="controls">
-        <div class="power-control">
-            <label for="power">SHOT POWER</label>
-            <input id="power" type="range" min="1" max="100" value="55">
-            <span id="powerValue">55%</span>
-        </div>
-        <button id="shootBtn">SHOOT</button>
-        <button id="resetBtn" class="secondary">NEW GAME</button>
-    </div>
+  <div id="game"></div>
 
-    <div class="info" id="status">
-        Dra med musen eller fingret för att sikta. Justera kraften och skjut.
-        <br>NUMERA POOL
+  <div class="controls">
+    <div class="power">
+      <label for="power">SHOT POWER</label>
+      <input id="power" type="range" min="10" max="100" value="55">
+      <strong id="powerValue">55%</strong>
     </div>
+    <button id="shoot">SHOOT</button>
+    <button id="reset" class="secondary">NEW GAME</button>
+  </div>
+
+  <p class="help">
+    Sikta genom att trycka eller dra på bordet. Välj kraft och tryck SHOOT.<br>
+    <span id="message">Laddar 3D-spelet...</span>
+  </p>
 </main>
 
-<script>
-"use strict";
+<script type="module">
+import * as THREE from
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-const canvas=document.getElementById("poolCanvas");
-const ctx=canvas.getContext("2d");
+import RAPIER from
+  "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/+esm";
 
-const W=canvas.width,H=canvas.height;
-const R=13;
-const left=48,right=W-48,tableTop=48,bottom=H-48;
+const gameElement = document.getElementById("game");
+const message = document.getElementById("message");
+const shootButton = document.getElementById("shoot");
+const resetButton = document.getElementById("reset");
+const powerInput = document.getElementById("power");
+const powerValue = document.getElementById("powerValue");
 
-const FRICTION=.991;
-const CUSHION_BOUNCE=.88;
-const BALL_BOUNCE=.96;
+const TABLE_W = 2.2;
+const TABLE_D = 1.1;
+const BALL_R = 0.028;
+const TABLE_Y = 0.15;
+const BALL_Y = TABLE_Y + BALL_R;
 
-let balls=[];
-let aimX=1,aimY=0;
-let aiming=false,moving=false;
-let shotPower=55,lastTime=0;
+let scene, camera, renderer, world;
+let balls = [];
+let cueBall;
+let cueObject;
+let aimingPoint = new THREE.Vector3(0.7, BALL_Y, 0);
+let isAiming = false;
+let isMoving = false;
+let lastFrame = 0;
+let accumulator = 0;
+let raycaster, pointerPlane;
+let initialized = false;
 
-const colors={
-    1:"#f5d21b",2:"#1764bd",3:"#d9272e",
-    4:"#7135a2",5:"#ed831b",6:"#16865a",
-    7:"#79202b",8:"#111111",9:"#f5d21b",
-    10:"#1764bd",11:"#d9272e",12:"#7135a2",
-    13:"#ed831b",14:"#16865a",15:"#79202b"
-};
-
-const pockets=[
-    [left,tableTop],[W/2,tableTop],[right,tableTop],
-    [left,bottom],[W/2,bottom],[right,bottom]
+const pocketPositions = [
+  [-1.075, -0.55],
+  [0, -0.55],
+  [1.075, -0.55],
+  [-1.075, 0.55],
+  [0, 0.55],
+  [1.075, 0.55]
 ];
 
-function setStatus(message){
-    document.getElementById("status").textContent=message;
+const ballColors = [
+  0xf2cc18,0x185eb7,0xd8272e,0x7136a7,
+  0xe98219,0x16844f,0x791e2b,0x111111,
+  0xf2cc18,0x185eb7,0xd8272e,0x7136a7,
+  0xe98219,0x16844f,0x791e2b
+];
+
+function setMessage(text){
+  message.textContent = text;
 }
 
-function createBalls(){
-    balls=[];
+function createScene(){
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x080e0c);
 
-    balls.push({
-        x:W*.28,y:H/2,vx:0,vy:0,
-        number:0,color:"#fffdf4",alive:true
-    });
+  camera = new THREE.PerspectiveCamera(
+    39,
+    gameElement.clientWidth / gameElement.clientHeight,
+    0.01,
+    100
+  );
 
-    const startX=W*.72,startY=H/2;
-    const spacing=R*2.04;
+  camera.position.set(1.75, 2.5, 2.65);
+  camera.lookAt(0, 0.12, 0);
 
-    const rack=[
-        [1],
-        [9,2],
-        [3,8,10],
-        [11,4,12,5],
-        [13,6,14,7,15]
-    ];
+  renderer = new THREE.WebGLRenderer({
+    antialias:true,
+    powerPreference:"high-performance"
+  });
 
-    for(let col=0;col<5;col++){
-        for(let row=0;row<=col;row++){
-            const number=rack[col][row];
-            balls.push({
-                x:startX+col*spacing*.87,
-                y:startY+(row-col/2)*spacing,
-                vx:0,vy:0,number,
-                color:colors[number],alive:true
-            });
-        }
-    }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(gameElement.clientWidth, gameElement.clientHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
 
-    moving=false;
-    aiming=false;
-    aimX=1;
-    aimY=0;
-    setStatus("Nytt spel! Dra för att sikta och tryck SHOOT.");
+  gameElement.appendChild(renderer.domElement);
+
+  const ambient = new THREE.HemisphereLight(0xc8e5d2,0x352316,2.0);
+  scene.add(ambient);
+
+  const light = new THREE.DirectionalLight(0xffe6bd,3.0);
+  light.position.set(-2.5,4,2.5);
+  light.castShadow = true;
+  light.shadow.mapSize.set(2048,2048);
+  scene.add(light);
+
+  const fill = new THREE.PointLight(0x8bc5a0,30,5);
+  fill.position.set(1,2,-1);
+  scene.add(fill);
+
+  raycaster = new THREE.Raycaster();
+  pointerPlane = new THREE.Plane(
+    new THREE.Vector3(0,1,0),
+    -BALL_Y
+  );
+
+  createTableVisuals();
+  createCue();
 }
 
-function drawWood(){
-    const wood=ctx.createLinearGradient(0,0,W,H);
-    wood.addColorStop(0,"#e8c995");
-    wood.addColorStop(.12,"#98653a");
-    wood.addColorStop(.3,"#422719");
-    wood.addColorStop(.52,"#704326");
-    wood.addColorStop(.78,"#ad7844");
-    wood.addColorStop(1,"#e8c58e");
-
-    ctx.fillStyle=wood;
-    ctx.fillRect(0,0,W,H);
-
-    // Natural wood grain
-    for(let i=0;i<100;i++){
-        const y=i*7;
-        ctx.strokeStyle=i%2
-            ?"rgba(255,225,175,.07)"
-            :"rgba(25,10,3,.13)";
-        ctx.lineWidth=2;
-        ctx.beginPath();
-        ctx.moveTo(0,y);
-        ctx.bezierCurveTo(W*.3,y-5,W*.7,y+7,W,y);
-        ctx.stroke();
-    }
-
-    // Polished highlights
-    const shine=ctx.createLinearGradient(0,0,0,35);
-    shine.addColorStop(0,"rgba(255,255,255,.2)");
-    shine.addColorStop(1,"rgba(255,255,255,0)");
-    ctx.fillStyle=shine;
-    ctx.fillRect(0,0,W,35);
+function addBoxVisual(w,h,d,x,y,z,color,roughness=.65){
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,d),
+    new THREE.MeshStandardMaterial({
+      color,
+      roughness,
+      metalness:.05
+    })
+  );
+  mesh.position.set(x,y,z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+  return mesh;
 }
 
-function diamond(x,y){
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.rotate(Math.PI/4);
-    ctx.fillStyle="#ead7b0";
-    ctx.fillRect(-3,-3,6,6);
-    ctx.restore();
-}
+function createTableVisuals(){
+  // Träunderrede.
+  addBoxVisual(2.48,.20,1.38,0,-.015,0,0x4b2b18);
 
-function drawPocket(x,y){
-    ctx.save();
-    ctx.shadowColor="#000";
-    ctx.shadowBlur=15;
+  // Träram.
+  addBoxVisual(2.42,.09,.13,0,.105,-.60,0x9a6636);
+  addBoxVisual(2.42,.09,.13,0,.105,.60,0x9a6636);
+  addBoxVisual(.13,.09,1.1,-1.145,.105,0,0x8d5b31);
+  addBoxVisual(.13,.09,1.1,1.145,.105,0,0x8d5b31);
 
-    const g=ctx.createRadialGradient(x-7,y-7,1,x,y,34);
-    g.addColorStop(0,"#000");
-    g.addColorStop(.65,"#020302");
-    g.addColorStop(.86,"#17130e");
-    g.addColorStop(1,"#765637");
+  // Spelyta.
+  const felt = new THREE.Mesh(
+    new THREE.BoxGeometry(TABLE_W,.025,TABLE_D),
+    new THREE.MeshStandardMaterial({
+      color:0x087044,
+      roughness:.88
+    })
+  );
+  felt.position.set(0,TABLE_Y-.012,0);
+  felt.receiveShadow = true;
+  scene.add(felt);
 
-    ctx.fillStyle=g;
-    ctx.beginPath();
-    ctx.arc(x,y,31,0,Math.PI*2);
-    ctx.fill();
+  // Kuddar.
+  addBoxVisual(2.08,.07,.045,0,.19,-.555,0x174d35);
+  addBoxVisual(2.08,.07,.045,0,.19,.555,0x174d35);
+  addBoxVisual(.045,.07,1.02,-1.105,.19,0,0x174d35);
+  addBoxVisual(.045,.07,1.02,1.105,.19,0,0x174d35);
 
-    ctx.restore();
-}
-
-function drawTable(){
-    drawWood();
-
-    // Cushion
-    const cushion=ctx.createLinearGradient(0,15,0,H-15);
-    cushion.addColorStop(0,"#28553d");
-    cushion.addColorStop(.5,"#102d20");
-    cushion.addColorStop(1,"#07190f");
-    ctx.fillStyle=cushion;
-    ctx.fillRect(20,20,W-40,H-40);
-
-    // Felt surface
-    const felt=ctx.createLinearGradient(0,tableTop,0,bottom);
-    felt.addColorStop(0,"#08764a");
-    felt.addColorStop(.45,"#076b43");
-    felt.addColorStop(1,"#045032");
-
-    ctx.fillStyle=felt;
-    ctx.fillRect(left,tableTop,right-left,bottom-tableTop);
-
-    // Soft overhead light
-    const light=ctx.createRadialGradient(
-        W*.4,H*.28,20,W*.45,H*.45,W*.78
+  // Fickor.
+  for(const [x,z] of pocketPositions){
+    const hole = new THREE.Mesh(
+      new THREE.CylinderGeometry(.075,.085,.012,40),
+      new THREE.MeshStandardMaterial({
+        color:0x020302,
+        roughness:1
+      })
     );
-    light.addColorStop(0,"rgba(190,235,195,.13)");
-    light.addColorStop(.5,"rgba(55,130,80,.025)");
-    light.addColorStop(1,"rgba(0,0,0,.3)");
+    hole.position.set(x,TABLE_Y+.004,z);
+    scene.add(hole);
 
-    ctx.fillStyle=light;
-    ctx.fillRect(left,tableTop,right-left,bottom-tableTop);
-
-    // Felt texture
-    ctx.save();
-    ctx.globalAlpha=.045;
-    ctx.strokeStyle="#d9f3df";
-    ctx.lineWidth=1;
-
-    for(let y=tableTop+2;y<bottom;y+=4){
-        ctx.beginPath();
-        ctx.moveTo(left,y);
-        ctx.lineTo(right,y);
-        ctx.stroke();
-    }
-    ctx.restore();
-
-    // Table markings
-    ctx.strokeStyle="rgba(225,230,205,.17)";
-    ctx.lineWidth=2;
-    ctx.strokeRect(
-        left+45,tableTop+45,
-        right-left-90,bottom-tableTop-90
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(.074,.008,10,40),
+      new THREE.MeshStandardMaterial({
+        color:0x24190f,
+        roughness:.45
+      })
     );
+    ring.rotation.x=Math.PI/2;
+    ring.position.set(x,TABLE_Y+.009,z);
+    scene.add(ring);
+  }
 
-    for(let i=1;i<=3;i++){
-        const x=left+(right-left)*i/4;
-        diamond(x,23);
-        diamond(x,H-23);
-    }
-
-    diamond(23,H/2);
-    diamond(W-23,H/2);
-
-    pockets.forEach(p=>drawPocket(p[0],p[1]));
-
-    ctx.strokeStyle="rgba(235,205,155,.3)";
-    ctx.lineWidth=3;
-    ctx.strokeRect(left,tableTop,right-left,bottom-tableTop);
+  // Golv.
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(200,200),
+    new THREE.MeshStandardMaterial({
+      color:0x101a14,
+      roughness:.9
+    })
+  );
+  floor.rotation.x=-Math.PI/2;
+  floor.position.y=-.13;
+  floor.receiveShadow=true;
+  scene.add(floor);
 }
 
-function drawBall(ball){
-    if(!ball.alive)return;
+function createPhysics(){
+  world = new RAPIER.World({x:0,y:-9.81,z:0});
+  world.timestep = 1/120;
 
-    const x=ball.x,y=ball.y,r=R;
+  // Bordets fysiska underlag.
+  const floorBody = world.createRigidBody(
+    RAPIER.RigidBodyDesc.fixed().setTranslation(0,TABLE_Y-.04,0)
+  );
+  world.createCollider(
+    RAPIER.ColliderDesc.cuboid(1.1,.02,.55)
+      .setFriction(.35)
+      .setRestitution(.75),
+    floorBody
+  );
 
-    ctx.save();
+  // Vallar med öppningar för fickorna.
+  addRail(0,.19,-.555,.93,.045,.045);
+  addRail(-.55,.19,-.555,.38,.045,.045);
+  addRail(.55,.19,-.555,.38,.045,.045);
 
-    // Ball shadow
-    ctx.shadowColor="rgba(0,0,0,.65)";
-    ctx.shadowBlur=9;
-    ctx.shadowOffsetX=2;
-    ctx.shadowOffsetY=5;
+  addRail(0,.19,.555,.93,.045,.045);
+  addRail(-.55,.19,.555,.38,.045,.045);
+  addRail(.55,.19,.555,.38,.045,.045);
 
-    ctx.fillStyle=ball.color;
-    ctx.beginPath();
-    ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.fill();
+  addRail(-1.105,.19,-.30,.045,.045,.20);
+  addRail(-1.105,.19,.30,.045,.045,.20);
+  addRail(1.105,.19,-.30,.045,.045,.20);
+  addRail(1.105,.19,.30,.045,.045,.20);
+}
 
-    ctx.shadowColor="transparent";
-    ctx.shadowOffsetX=0;
-    ctx.shadowOffsetY=0;
+function addRail(x,y,z,hx,hy,hz){
+  const body = world.createRigidBody(
+    RAPIER.RigidBodyDesc.fixed().setTranslation(x,y,z)
+  );
+  world.createCollider(
+    RAPIER.ColliderDesc.cuboid(hx,hy,hz)
+      .setRestitution(.82)
+      .setFriction(.25),
+    body
+  );
+}
 
-    // Stripe on balls 9-15
-    if(ball.number>=9){
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(x,y,r-.3,0,Math.PI*2);
-        ctx.clip();
+function createBall(number,x,z){
+  const color = number===0 ? 0xffffff : ballColors[number-1];
 
-        ctx.fillStyle="#fffdf5";
-        ctx.fillRect(x-r,y-5,r*2,10);
-        ctx.restore();
-    }
+  const material = new THREE.MeshPhysicalMaterial({
+    color,
+    roughness:.17,
+    metalness:0,
+    clearcoat:1,
+    clearcoatRoughness:.08
+  });
 
-    // Number badge
-    if(ball.number>0){
-        ctx.beginPath();
-        ctx.arc(x,y,6.8,0,Math.PI*2);
-        ctx.fillStyle="#fffdf4";
-        ctx.fill();
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(BALL_R,40,32),
+    material
+  );
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  scene.add(mesh);
 
-        ctx.fillStyle="#101010";
-        ctx.font="bold 8px Arial";
-        ctx.textAlign="center";
-        ctx.textBaseline="middle";
-        ctx.fillText(ball.number,x,y+.5);
-    }
+  // Numrerad markering som alltid syns från kameran.
+  if(number>0){
+    const labelCanvas=document.createElement("canvas");
+    labelCanvas.width=128;
+    labelCanvas.height=128;
+    const c=labelCanvas.getContext("2d");
 
-    // Glossy spherical shading
-    const shine=ctx.createRadialGradient(
-        x-r*.42,y-r*.5,1,x,y,r*1.35
+    c.fillStyle="#fff";
+    c.beginPath();
+    c.arc(64,64,43,0,Math.PI*2);
+    c.fill();
+
+    c.fillStyle="#111";
+    c.font="bold 60px Arial";
+    c.textAlign="center";
+    c.textBaseline="middle";
+    c.fillText(number,64,66);
+
+    const texture=new THREE.CanvasTexture(labelCanvas);
+    const sprite=new THREE.Sprite(
+      new THREE.SpriteMaterial({map:texture,transparent:true})
     );
-    shine.addColorStop(0,"rgba(255,255,255,.95)");
-    shine.addColorStop(.16,"rgba(255,255,255,.25)");
-    shine.addColorStop(.42,"rgba(255,255,255,0)");
-    shine.addColorStop(.78,"rgba(0,0,0,.08)");
-    shine.addColorStop(1,"rgba(0,0,0,.48)");
+    sprite.scale.set(.025,.025,1);
+    mesh.add(sprite);
+    sprite.position.set(0,BALL_R*.78,0);
+  }
 
-    ctx.fillStyle=shine;
-    ctx.beginPath();
-    ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.fill();
+  const body=world.createRigidBody(
+    RAPIER.RigidBodyDesc.dynamic()
+      .setTranslation(x,BALL_Y,z)
+      .setLinearDamping(.22)
+      .setAngularDamping(.35)
+      .setCcdEnabled(true)
+  );
 
-    // Small reflected highlight
-    ctx.fillStyle="rgba(255,255,255,.75)";
-    ctx.beginPath();
-    ctx.ellipse(x-5,y-7,3.5,2,-.5,0,Math.PI*2);
-    ctx.fill();
+  world.createCollider(
+    RAPIER.ColliderDesc.ball(BALL_R)
+      .setRestitution(.94)
+      .setFriction(.22)
+      .setDensity(1700),
+    body
+  );
 
-    ctx.restore();
+  const ball={
+    number,
+    body,
+    mesh,
+    active:true
+  };
+
+  balls.push(ball);
+  return ball;
 }
 
-function drawAim(){
-    const cue=balls[0];
-    if(!cue||!cue.alive||moving)return;
-
-    ctx.save();
-
-    // Aiming guide
-    ctx.setLineDash([8,7]);
-    ctx.strokeStyle="rgba(255,255,255,.75)";
-    ctx.lineWidth=2;
-    ctx.beginPath();
-    ctx.moveTo(cue.x,cue.y);
-    ctx.lineTo(cue.x-aimX*190,cue.y-aimY*190);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Cue stick
-    const startX=cue.x-aimX*28;
-    const startY=cue.y-aimY*28;
-    const endX=cue.x-aimX*155;
-    const endY=cue.y-aimY*155;
-
-    const stick=ctx.createLinearGradient(startX,startY,endX,endY);
-    stick.addColorStop(0,"#f2dfbd");
-    stick.addColorStop(.12,"#c49b67");
-    stick.addColorStop(.55,"#6a4226");
-    stick.addColorStop(.9,"#3c2518");
-    stick.addColorStop(1,"#d4b68a");
-
-    ctx.lineCap="round";
-    ctx.strokeStyle=stick;
-    ctx.lineWidth=5;
-    ctx.beginPath();
-    ctx.moveTo(startX,startY);
-    ctx.lineTo(endX,endY);
-    ctx.stroke();
-
-    // Cue tip
-    ctx.strokeStyle="#e6e3d8";
-    ctx.lineWidth=3;
-    ctx.beginPath();
-    ctx.moveTo(cue.x-aimX*27,cue.y-aimY*27);
-    ctx.lineTo(cue.x-aimX*34,cue.y-aimY*34);
-    ctx.stroke();
-
-    ctx.restore();
+function createCue(){
+  const geometry = new THREE.CylinderGeometry(.004,.012,.85,16);
+  const material = new THREE.MeshStandardMaterial({
+    color:0xb78a52,
+    roughness:.38
+  });
+  cueObject = new THREE.Mesh(geometry,material);
+  cueObject.castShadow=true;
+  scene.add(cueObject);
 }
 
-function draw(){
-    ctx.clearRect(0,0,W,H);
-    drawTable();
-    balls.forEach(drawBall);
-    drawAim();
-}
+function resetGame(){
+  for(const ball of balls){
+    scene.remove(ball.mesh);
+    world.removeRigidBody(ball.body);
+  }
+  balls=[];
+  isMoving=false;
 
-function pocketBall(ball){
-    ball.alive=false;
-    ball.vx=0;
-    ball.vy=0;
+  cueBall=createBall(0,-.58,0);
 
-    if(ball.number===0){
-        setStatus("Den vita bollen hamnade i hålet! Starta ett nytt spel.");
-    }else{
-        setStatus("Boll "+ball.number+" gick i hålet!");
+  const rack=[
+    [1],
+    [9,2],
+    [3,8,10],
+    [11,4,12,5],
+    [13,6,14,7,15]
+  ];
+
+  const startX=.45;
+  let index=1;
+
+  for(let row=0;row<5;row++){
+    for(let col=0;col<=row;col++){
+      const x=startX+row*(BALL_R*1.78);
+      const z=(col-row/2)*(BALL_R*2.08);
+      createBall(index,x,z);
+      index++;
     }
+  }
+
+  setMessage("Spelet är redo. Sikta och skjut!");
+  shootButton.disabled=false;
 }
 
-function resolveBallCollision(a,b){
-    if(!a.alive||!b.alive)return;
+function updateCue(){
+  if(!cueBall || isMoving)return;
 
-    const dx=b.x-a.x,dy=b.y-a.y;
-    const distance=Math.hypot(dx,dy);
-    const minDistance=R*2;
+  const pos=cueBall.body.translation();
+  const dx=aimingPoint.x-pos.x;
+  const dz=aimingPoint.z-pos.z;
+  const length=Math.hypot(dx,dz);
 
-    if(distance===0||distance>=minDistance)return;
+  if(length<.001)return;
 
-    const nx=dx/distance,ny=dy/distance;
-    const overlap=minDistance-distance;
+  const direction=new THREE.Vector3(dx/length,0,dz/length);
+  const behind= new THREE.Vector3(
+    pos.x-direction.x*.13,
+    BALL_Y+.012,
+    pos.z-direction.z*.13
+  );
 
-    a.x-=nx*overlap*.5;
-    a.y-=ny*overlap*.5;
-    b.x+=nx*overlap*.5;
-    b.y+=ny*overlap*.5;
-
-    const relative=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
-
-    if(relative>0){
-        const impulse=relative*BALL_BOUNCE;
-        a.vx-=impulse*nx;
-        a.vy-=impulse*ny;
-        b.vx+=impulse*nx;
-        b.vy+=impulse*ny;
-    }
+  cueObject.position.copy(behind);
+  cueObject.quaternion.setFromUnitVectors(
+    new THREE.Vector3(0,1,0),
+    direction.clone().negate()
+  );
+  cueObject.visible=true;
 }
 
-function updatePhysics(delta){
-    moving=false;
+function aimFromPointer(event){
+  const rect=renderer.domElement.getBoundingClientRect();
 
-    const scale=Math.min(delta/16.67,2);
-    const friction=Math.pow(FRICTION,scale);
+  const pointer=new THREE.Vector2(
+    ((event.clientX-rect.left)/rect.width)*2-1,
+    -((event.clientY-rect.top)/rect.height)*2+1
+  );
 
-    for(const ball of balls){
-        if(!ball.alive)continue;
+  raycaster.setFromCamera(pointer,camera);
 
-        ball.x+=ball.vx*scale;
-        ball.y+=ball.vy*scale;
-
-        ball.vx*=friction;
-        ball.vy*=friction;
-
-        if(Math.abs(ball.vx)<.025)ball.vx=0;
-        if(Math.abs(ball.vy)<.025)ball.vy=0;
-
-        if(ball.vx!==0||ball.vy!==0)moving=true;
-
-        let pocketed=false;
-
-        for(const [px,py] of pockets){
-            if(Math.hypot(ball.x-px,ball.y-py)<27){
-                pocketBall(ball);
-                pocketed=true;
-                break;
-            }
-        }
-
-        if(pocketed)continue;
-
-        // Cushion collisions
-        if(ball.x-R<left){
-            ball.x=left+R;
-            ball.vx=Math.abs(ball.vx)*CUSHION_BOUNCE;
-        }
-
-        if(ball.x+R>right){
-            ball.x=right-R;
-            ball.vx=-Math.abs(ball.vx)*CUSHION_BOUNCE;
-        }
-
-        if(ball.y-R<tableTop){
-            ball.y=tableTop+R;
-            ball.vy=Math.abs(ball.vy)*CUSHION_BOUNCE;
-        }
-
-        if(ball.y+R>bottom){
-            ball.y=bottom-R;
-            ball.vy=-Math.abs(ball.vy)*CUSHION_BOUNCE;
-        }
-    }
-
-    for(let i=0;i<balls.length;i++){
-        for(let j=i+1;j<balls.length;j++){
-            resolveBallCollision(balls[i],balls[j]);
-        }
-    }
-
-    if(balls.some(b=>b.alive&&(b.vx!==0||b.vy!==0))){
-        moving=true;
-    }
-}
-
-function animate(time){
-    const delta=lastTime?time-lastTime:16.67;
-    lastTime=time;
-    updatePhysics(delta);
-    draw();
-    requestAnimationFrame(animate);
+  const point=new THREE.Vector3();
+  if(raycaster.ray.intersectPlane(pointerPlane,point)){
+    aimingPoint.x=Math.max(-1.05,Math.min(1.05,point.x));
+    aimingPoint.z=Math.max(-.52,Math.min(.52,point.z));
+  }
 }
 
 function shoot(){
-    const cue=balls[0];
-    if(!cue||!cue.alive||moving)return;
+  if(isMoving || !cueBall || !cueBall.active)return;
 
-    const force=shotPower*.12;
-    cue.vx=aimX*force;
-    cue.vy=aimY*force;
+  const pos=cueBall.body.translation();
+  const dx=aimingPoint.x-pos.x;
+  const dz=aimingPoint.z-pos.z;
+  const distance=Math.hypot(dx,dz);
 
-    moving=true;
-    aiming=false;
-    setStatus("Skottet är iväg! Vänta tills bollarna har stannat.");
+  if(distance<.03)return;
+
+  const power=Number(powerInput.value);
+  const velocity=power*.025;
+
+  cueBall.body.setLinvel({
+    x:(dx/distance)*velocity,
+    y:0,
+    z:(dz/distance)*velocity
+  },true);
+
+  isMoving=true;
+  cueObject.visible=false;
+  setMessage("Skottet är iväg!");
 }
 
-function updateAim(x,y){
-    const cue=balls[0];
-    if(!cue||!cue.alive||moving)return;
+function checkPockets(){
+  for(const ball of balls){
+    if(!ball.active)continue;
 
-    const dx=cue.x-x,dy=cue.y-y;
-    const distance=Math.hypot(dx,dy);
+    const pos=ball.body.translation();
 
-    if(distance>0){
-        aimX=dx/distance;
-        aimY=dy/distance;
+    for(const [px,pz] of pocketPositions){
+      const distance=Math.hypot(pos.x-px,pos.z-pz);
+
+      if(distance<.068){
+        ball.active=false;
+        ball.mesh.visible=false;
+        ball.body.setEnabled(false);
+        break;
+      }
     }
+  }
 }
 
-function pointerPosition(event){
-    const rect=canvas.getBoundingClientRect();
-    return{
-        x:(event.clientX-rect.left)*W/rect.width,
-        y:(event.clientY-rect.top)*H/rect.height
-    };
-}
+function updateBallMeshes(){
+  let moving=false;
 
-canvas.addEventListener("pointerdown",event=>{
-    event.preventDefault();
-    if(moving)return;
+  for(const ball of balls){
+    if(!ball.active)continue;
 
-    const p=pointerPosition(event);
-    aiming=true;
-    updateAim(p.x,p.y);
+    const p=ball.body.translation();
+    const r=ball.body.rotation();
 
-    if(canvas.setPointerCapture){
-        canvas.setPointerCapture(event.pointerId);
+    ball.mesh.position.set(p.x,p.y,p.z);
+    ball.mesh.quaternion.set(r.x,r.y,r.z,r.w);
+
+    const v=ball.body.linvel();
+    const angular=ball.body.angvel();
+
+    if(Math.hypot(v.x,v.y,v.z)>.018 ||
+       Math.hypot(angular.x,angular.y,angular.z)>.15){
+      moving=true;
     }
-});
+  }
 
-canvas.addEventListener("pointermove",event=>{
-    if(!aiming)return;
-    const p=pointerPosition(event);
-    updateAim(p.x,p.y);
-});
+  isMoving=moving;
 
-canvas.addEventListener("pointerup",()=>aiming=false);
-canvas.addEventListener("pointercancel",()=>aiming=false);
+  if(!isMoving){
+    shootButton.disabled=false;
+    setMessage("Bollarna har stannat. Din tur!");
+  }else{
+    shootButton.disabled=true;
+  }
+}
 
-document.getElementById("shootBtn").addEventListener("click",shoot);
-document.getElementById("resetBtn").addEventListener("click",createBalls);
+function resize(){
+  if(!renderer || !camera)return;
 
-document.getElementById("power").addEventListener("input",event=>{
-    shotPower=Number(event.target.value);
-    document.getElementById("powerValue").textContent=shotPower+"%";
-});
+  const width=gameElement.clientWidth;
+  const height=gameElement.clientHeight;
 
-createBalls();
-requestAnimationFrame(animate);
+  camera.aspect=width/height;
+  camera.updateProjectionMatrix();
+  renderer.setSize(width,height);
+}
+
+function animate(time){
+  requestAnimationFrame(animate);
+
+  const delta=Math.min((time-lastFrame)/1000,.04);
+  lastFrame=time;
+
+  if(world){
+    accumulator+=delta;
+
+    const fixed=1/120;
+    while(accumulator>=fixed){
+      world.step();
+      accumulator-=fixed;
+    }
+
+    checkPockets();
+    updateBallMeshes();
+    updateCue();
+  }
+
+  renderer.render(scene,camera);
+}
+
+async function start(){
+  try{
+    setMessage("Laddar fysikmotorn...");
+
+    await RAPIER.init();
+
+    createScene();
+    createPhysics();
+    resetGame();
+
+    renderer.setAnimationLoop(null);
+    window.addEventListener("resize",resize);
+
+    renderer.domElement.addEventListener("pointermove",event=>{
+      if(!isMoving)aimFromPointer(event);
+    });
+
+    renderer.domElement.addEventListener("pointerdown",event=>{
+      if(!isMoving)aimFromPointer(event);
+    });
+
+    shootButton.addEventListener("click",shoot);
+    resetButton.addEventListener("click",resetGame);
+
+    powerInput.addEventListener("input",()=>{
+      powerValue.textContent=powerInput.value+"%";
+    });
+
+    initialized=true;
+    setMessage("3D-spelet är redo!");
+    requestAnimationFrame(animate);
+
+  }catch(error){
+    console.error(error);
+    setMessage("Kunde inte ladda 3D-spelet. Kontrollera internetanslutningen och ladda om sidan.");
+  }
+}
+
+start();
 </script>
 </body>
 </html>
