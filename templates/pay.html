@@ -1,1 +1,515 @@
 
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087c50">
+  <title>NUMERA PAY</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f5;
+      color: #17231d;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #087c50;
+      color: white;
+      padding: 22px 20px 30px;
+      border-radius: 0 0 25px 25px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .avatar {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: #ffffff2b;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .balance {
+      max-width: 520px;
+      margin: 28px auto 0;
+    }
+
+    .balance small {
+      opacity: .85;
+      font-size: 14px;
+    }
+
+    .amount {
+      font-size: 36px;
+      font-weight: 700;
+      margin-top: 7px;
+    }
+
+    .demo {
+      max-width: 520px;
+      margin: 15px auto 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #fff3d8;
+      color: #76500b;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 520px;
+      margin: 20px auto;
+      padding: 0 16px 95px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin-bottom: 23px;
+    }
+
+    .action {
+      border: 0;
+      border-radius: 16px;
+      padding: 20px 10px;
+      background: white;
+      color: #087c50;
+      cursor: pointer;
+      box-shadow: 0 3px 14px #00000008;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .action .symbol {
+      font-size: 27px;
+      display: block;
+      margin-bottom: 9px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      margin: 23px 0 13px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 3px 14px #00000008;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #65736b;
+      margin: 13px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce5df;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #087c50;
+    }
+
+    .send {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: #087c50;
+      color: white;
+      padding: 16px;
+      margin-top: 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .send:active,
+    .action:active {
+      transform: scale(.98);
+    }
+
+    .transaction {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #edf1ee;
+    }
+
+    .transaction:last-child {
+      border: 0;
+    }
+
+    .person {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e5f4ec;
+      color: #087c50;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .details {
+      flex: 1;
+    }
+
+    .details strong {
+      font-size: 14px;
+      display: block;
+    }
+
+    .details small {
+      color: #89958e;
+      font-size: 12px;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .money {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+      box-shadow: 0 -3px 15px #0000000c;
+    }
+
+    nav button {
+      border: 0;
+      background: none;
+      color: #89958e;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    nav button span {
+      display: block;
+      font-size: 21px;
+      margin-bottom: 4px;
+    }
+
+    nav button.active {
+      color: #087c50;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      margin-top: 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #087c50;
+      text-align: center;
+    }
+
+    .qr-box {
+      text-align: center;
+      padding: 28px 10px;
+      color: #087c50;
+    }
+
+    .qr-box .qr {
+      font-size: 100px;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        padding-top: 20px;
+      }
+
+      header,
+      main {
+        border-radius: 20px;
+      }
+
+      nav {
+        max-width: 520px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 15px 15px 0 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand">NUMERA PAY</div>
+    <div class="avatar">N</div>
+  </div>
+
+  <div class="balance">
+    <small>Mitt demosaldo</small>
+    <div class="amount" id="balance">2 450,00 kr</div>
+  </div>
+</header>
+
+<div class="demo">
+  ⚠️ DEMOVERSION – Alla betalningar och saldon är testdata.
+  Inga riktiga pengar överförs.
+</div>
+
+<main>
+
+  <!-- HEM -->
+  <section id="home">
+    <div class="actions">
+      <button class="action" onclick="showPage('send')">
+        <span class="symbol">↗</span>
+        Skicka pengar
+      </button>
+
+      <button class="action" onclick="showPage('receive')">
+        <span class="symbol">▦</span>
+        Ta emot
+      </button>
+    </div>
+
+    <h3 class="section-title">Senaste händelser</h3>
+
+    <div class="panel" id="history">
+      <div class="transaction">
+        <div class="person">A</div>
+        <div class="details">
+          <strong>Anna Svensson</strong>
+          <small>Idag · 10:42 · DEMO</small>
+        </div>
+        <div class="money">−150 kr</div>
+      </div>
+
+      <div class="transaction">
+        <div class="person">E</div>
+        <div class="details">
+          <strong>Erik Andersson</strong>
+          <small>Igår · 18:20 · DEMO</small>
+        </div>
+        <div class="money">+300 kr</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKICKA -->
+  <section id="send" class="hidden">
+    <h3 class="section-title">Skicka pengar</h3>
+
+    <div class="panel">
+      <label for="phone">Mottagarens mobilnummer</label>
+      <input id="phone" type="tel" placeholder="070 123 45 67">
+
+      <label for="recipient">Mottagarens namn</label>
+      <input id="recipient" type="text" placeholder="Namn">
+
+      <label for="sum">Belopp (SEK)</label>
+      <input id="sum" type="number" min="1" step="1" placeholder="0">
+
+      <label for="note">Meddelande (valfritt)</label>
+      <input id="note" type="text" placeholder="Vad gäller betalningen?">
+
+      <button class="send" onclick="makePayment()">Fortsätt</button>
+
+      <div id="sendMessage" class="message"></div>
+    </div>
+  </section>
+
+  <!-- TA EMOT -->
+  <section id="receive" class="hidden">
+    <h3 class="section-title">Ta emot pengar</h3>
+
+    <div class="panel qr-box">
+      <div class="qr">▦</div>
+      <h3>Min demo-profil</h3>
+
+      <p style="margin-top:10px;color:#78857d;font-size:14px">
+        QR-funktionen är endast en visuell demo.
+      </p>
+
+      <p style="margin-top:15px;font-weight:bold">
+        NUMERA PAY
+      </p>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="profile" class="hidden">
+    <h3 class="section-title">Min profil</h3>
+
+    <div class="panel">
+      <div class="transaction">
+        <div class="person">N</div>
+
+        <div class="details">
+          <strong>NUMERA PAY</strong>
+          <small>Demokonto</small>
+        </div>
+      </div>
+
+      <p style="font-size:14px;color:#65736b;margin-top:12px">
+        Detta är ett testkonto. Ingen bank eller betalningstjänst är ansluten.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- MENY -->
+<nav>
+  <button class="active" onclick="showPage('home',this)">
+    <span>⌂</span>Hem
+  </button>
+
+  <button onclick="showPage('send',this)">
+    <span>↗</span>Skicka
+  </button>
+
+  <button onclick="showPage('receive',this)">
+    <span>▦</span>Ta emot
+  </button>
+
+  <button onclick="showPage('profile',this)">
+    <span>●</span>Profil
+  </button>
+</nav>
+
+<script>
+  let balance = 2450;
+
+  function showPage(page, button) {
+    document.querySelectorAll('main section').forEach(section => {
+      section.classList.add('hidden');
+    });
+
+    document.getElementById(page).classList.remove('hidden');
+
+    document.querySelectorAll('nav button').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    if (button) {
+      button.classList.add('active');
+    } else {
+      const buttons = document.querySelectorAll('nav button');
+      const index = {
+        home: 0,
+        send: 1,
+        receive: 2,
+        profile: 3
+      }[page];
+
+      buttons[index].classList.add('active');
+    }
+  }
+
+  function makePayment() {
+    const phone = document.getElementById('phone').value.trim();
+    const recipient = document.getElementById('recipient').value.trim();
+    const sum = Number(document.getElementById('sum').value);
+
+    const message = document.getElementById('sendMessage');
+
+    if (!phone || !recipient || !Number.isFinite(sum) || sum <= 0) {
+      message.style.color = '#b42318';
+      message.textContent =
+        'Fyll i mobilnummer, namn och ett giltigt belopp.';
+      return;
+    }
+
+    if (sum > balance) {
+      message.style.color = '#b42318';
+      message.textContent = 'Otillräckligt demosaldo.';
+      return;
+    }
+
+    balance -= sum;
+
+    document.getElementById('balance').textContent =
+      balance.toLocaleString('sv-SE', {
+        minimumFractionDigits: 2
+      }) + ' kr';
+
+    const row = document.createElement('div');
+    row.className = 'transaction';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'person';
+    avatar.textContent = recipient.charAt(0).toUpperCase();
+
+    const details = document.createElement('div');
+    details.className = 'details';
+
+    const name = document.createElement('strong');
+    name.textContent = recipient;
+
+    const date = document.createElement('small');
+    date.textContent = 'Just nu · DEMO';
+
+    details.append(name, date);
+
+    const money = document.createElement('div');
+    money.className = 'money';
+    money.textContent =
+      '−' + sum.toLocaleString('sv-SE') + ' kr';
+
+    row.append(avatar, details, money);
+
+    document.getElementById('history').prepend(row);
+
+    message.style.color = '#087c50';
+    message.textContent =
+      'DEMO: Testbetalningen har registrerats. Inga pengar har överförts.';
+
+    document.getElementById('phone').value = '';
+    document.getElementById('recipient').value = '';
+    document.getElementById('sum').value = '';
+    document.getElementById('note').value = '';
+  }
+</script>
+
+</body>
+</html>
