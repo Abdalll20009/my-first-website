@@ -24,7 +24,9 @@ main{width:min(1200px,96%);margin:auto;padding:22px 0}
 h1{text-align:center;font-size:30px;margin:5px 0}
 .subtitle{text-align:center;color:#a4b3a8;font-size:13px;margin:8px 0 20px}
 #game{
-  width:100%;height:min(68vh,650px);min-height:330px;
+  width:100%;
+  height:min(78vh,850px);
+  min-height:500px;
   position:relative;overflow:hidden;border-radius:17px;
   border:2px solid #a87b48;
   background:radial-gradient(ellipse,#24382d,#080d0a 75%);
@@ -52,7 +54,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .logo{font-size:19px}
   .status{font-size:10px}
   main{width:97%;padding-top:13px}
-  #game{height:55vh;min-height:300px}
+  #game{height:62vh;min-height:360px}
   .controls{padding:12px;gap:10px}
   .power{flex-basis:100%}
   button{flex:1;padding:13px 10px}
@@ -145,13 +147,13 @@ function createScene(){
   scene.background = new THREE.Color(0x080e0c);
 
   camera = new THREE.PerspectiveCamera(
-    39,
+    29,
     gameElement.clientWidth / gameElement.clientHeight,
     0.01,
     100
   );
 
-  camera.position.set(1.75, 2.5, 2.65);
+  camera.position.set(1.25, 1.85, 1.95);
   camera.lookAt(0, 0.12, 0);
 
   renderer = new THREE.WebGLRenderer({
